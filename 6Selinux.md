@@ -1,5 +1,5 @@
   
-[Almalinux](/TemplateVM/wiki/home)  
+[Almalinux](../../TemplateVM/wiki/home)  
 ### Almalinux/WikiJs  
   
 |[1- Reseau](./1Reseau)|[2- NodejsRedis](./2NodejsRedis)|[3- MariaDB](./3MariaDB)|[4- Wikijs](./4Wikijs)|[5- Apache](./5Apache)|  
@@ -8,7 +8,7 @@
   
 # 6. Selinux.  
   
-Voir [TemplateVM/selinux](/TemplateVM/wiki/selinux). Chapitre 4.2.  
+Voir [TemplateVM/selinux](../../TemplateVM/wiki/selinux). Chapitre 4.2.  
 ## 6.1 Activer selinux.  
 `vi /etc/crontab`  
 ```  
