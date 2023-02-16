@@ -1,5 +1,5 @@
   
-[Almalinux](/TemplateVM/wiki/home)  
+[Almalinux](../../TemplateVM/wiki/home)  
 ### Almalinux/WikiJs  
   
 |[1- Reseau](./1Reseau)|[2- NodejsRedis](./2NodejsRedis)|[3- MariaDB](./3MariaDB)|[4- Wikijs](./4Wikijs)|5- Apache|  
@@ -18,7 +18,7 @@ Vous avez besoin de créer un certificat auto-signé RSA.
 /etc/ssl/private/wikijs.key  
 /etc/ssl/certs/CA.crt  
 ```  
-Voir [Certificats auto-signés ](/TemplateVM/wiki/Certificats)  
+Voir [Certificats auto-signés ](../../TemplateVM/wiki/Certificats)  
   
 ## 5.3 Configuration personnalisée.  
 - Dossier de configuration des sites.  
