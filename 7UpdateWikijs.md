@@ -7,7 +7,7 @@
 |[6- Selinux](./6Selinux)|7- UpdateWikijs|[8- Sauvegarde](./8Sauvegarde)|[9- GnomeShell](./9GnomeShell)|  
   
 # 8. Update wikijs.  
-- Arret du service wikijs.  
+- Arrêt du service wikijs.  
 `systemctl stop wikijs`  
 - Entrée session wikijs.  
 `su - wikijs`  
