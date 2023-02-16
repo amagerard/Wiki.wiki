@@ -29,13 +29,10 @@ Voir [Certificats auto-signés ](../../TemplateVM/wiki/Certificats)
 `mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
 - Configuration de httpd.conf  
 `vi /etc/httpd/conf/httpd.conf`  
-Ajouter "Listen 443" après "Listen 80".  
 ```vim  
-listen 80  
-listen 443  
-```  
-Ajouter à la fin du fichier.  
-```vim  
+#Ajouter après "Listen 80" la ligne.  
+Listen 443  
+# Ajouter à la fin du fichier.  
 Include /etc/httpd/sites-enable  
 ```  
 ## 5.4 Configuration wikijs.  
