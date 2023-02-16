@@ -8,8 +8,8 @@
 # 1. Réseau.  
 ## 1.1 Prérequis.  
 - VM WikiJs  est un clone de TemplateVM. Voir [TemplateVM/Installation ](../../TemplateVM/wiki/installation).  
-- Un serveur DNS est conseillé.Voir [../../Powerdns/Reseau](/PowerDNS/wiki/reseau).  
-- Un serveur de messagerie est conseillé.Voir [../../Mail/Reseau](/Mail/wiki/reseau).  
+- Un serveur DNS est conseillé.Voir [/Powerdns/Installation](../../PowerDNS/wiki/reseau).  
+- Un serveur de messagerie est conseillé.Voir [/Mail/Installation](../../Mail/wiki/reseau).  
   
 Le status de selinux est 'permissive'.  
 `vi /etc/crontab`  
