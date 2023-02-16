@@ -1,5 +1,5 @@
   
-[Almalinux](/TemplateVM/wiki/home)  
+[Almalinux](../../TemplateVM/wiki/home)  
 ### Almalinux/WikiJs  
   
 |1- Reseau|[2- NodejsRedis](./2NodejsRedis)|[3- MariaDB](./3MariaDB)|[4- Wikijs](./4Wikijs)|[5- Apache](./5Apache)|  
