@@ -7,9 +7,9 @@
 |[6- Selinux](./6Selinux)|[7- UpdateWikijs](./7UpdateWikijs)|[8- Sauvegarde](./8Sauvegarde)|[9- GnomeShell](./9GnomeShell)|  
 # 1. Réseau.  
 ## 1.1 Prérequis.  
-- VM WikiJs  est un clone de TemplateVM. Voir [TemplateVM/Installation ](/TemplateVM/wiki/installation).  
-- Un serveur DNS est conseillé.Voir [Powerdns/Reseau](/PowerDNS/wiki/reseau).  
-- Un serveur de messagerie est conseillé.Voir [Mail/Reseau](/Mail/wiki/reseau).  
+- VM WikiJs  est un clone de TemplateVM. Voir [TemplateVM/Installation ](../../TemplateVM/wiki/installation).  
+- Un serveur DNS est conseillé.Voir [../../Powerdns/Reseau](/PowerDNS/wiki/reseau).  
+- Un serveur de messagerie est conseillé.Voir [../../Mail/Reseau](/Mail/wiki/reseau).  
   
 Le status de selinux est 'permissive'.  
 `vi /etc/crontab`  
