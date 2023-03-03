@@ -23,7 +23,7 @@ See [Self-signed certificates](../../TemplateVM/wiki/06Certificates).Chapter 6.3
 - Site configuration folder.  
 `mkdir /etc/httpd/sites-available`  
 - Folder of sites taken into account by apache.  
-`mkdir /etc/httpd/sites-enable`  
+`mkdir /etc/httpd/sites-enabled`  
 - Move the default ssl.conf file.  
 `mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
 ```
@@ -37,7 +37,7 @@ rm /etc/httpd/conf.d/ssl.conf
 #Add the line after "Listen 80".  
 Listen 443  
 # Add at the end of the file.  
-Include /etc/httpd/sites-enable  
+Include /etc/httpd/sites-enabled  
 ```  
 ## 5.4 Configuration wikijs.  
 vi /etc/httpd/sites-available/wikijs.conf  
@@ -83,8 +83,8 @@ ProxyPassReverse / http://127.0.0.1:3000/
 </VirtualHost>  
 ```  
   
-Create of the wikijs.conf link in the sites-enable folder.  
-`ln -s /etc/httpd/sites-available/wikijs.conf /etc/httpd/sites-enable/wikijs.conf`  
+Create of the wikijs.conf link in the sites-enabled folder.  
+`ln -s /etc/httpd/sites-available/wikijs.conf /etc/httpd/sites-enabled/wikijs.conf`  
   
 ## 5.5 Firewall.  
 See [Firewall](../../TemplateVM/wiki/03Firewall).  
