@@ -29,7 +29,7 @@ Uninstall msmtp if you are using a mail server.
 ## 1.2 Network configuration.  
 This procedure is based on this example.  
 wikijs server ip :&nbsp;&nbsp; `192.168.60.50`  
-Gateway :&nbsp;&nbsp; `192.168.60.254`  
+Gateway :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.254`  
 dns1 server ip :&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
 Mail server ip :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41`  
 Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`  
