@@ -18,19 +18,20 @@ The status of selinux is 'permissive.
 ```  
 @reboot root setenforce 0  
 ```  
-The 2 subnets `192.168.90.0/24` and `192.168.60.0/24`  
-were created by pfsense.  
-If you are an apprentice, you can put all the servers in the same subnet.  
+The 2 subnets were created by pfsense.  
+DNS:&nbsp;&nbsp;  `192.168.90.0/24`   
+SERVER:&nbsp;&nbsp;  `192.168.60.0/24`  
+If you are an apprentice, you can put the dns and mail servers in the same subnet.  
   
 Uninstall msmtp if you are using a mail server.  
 `dnf remove msmtp`  
   
-## 1.2 Network Setup.  
+## 1.2 Network configuration.  
 This procedure is based on this example.  
-IP wikijs :&nbsp;&nbsp; `192.168.60.50/24`  
+IP wikijs :&nbsp;&nbsp; `192.168.60.50`  
 Gateway :&nbsp;&nbsp; `192.168.60.254`  
-Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41/24`  
-Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41/24`  
+Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
+Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41`  
 Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`  
 Servers name:  
 `wikijs.ol26modk.com`  
