@@ -21,7 +21,7 @@ The status of selinux is 'permissive.
 The 2 subnets were created by pfsense.  
 DNS:&nbsp;&nbsp;  `192.168.90.0/24`   
 SERVER:&nbsp;&nbsp;  `192.168.60.0/24`  
-If you are an apprentice, you can put the dns and mail servers in the same subnet.  
+If you are an apprentice, you can put all the servers in the same subnet.  
   
 Uninstall msmtp if you are using a mail server.  
 `dnf remove msmtp`  
