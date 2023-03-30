@@ -12,13 +12,16 @@
 `dnf install httpd mod_ssl`  
 ## 5.2 Certificates.  
 You need to create an RSA self-signed certificate.  
-```  
-/etc/ssl/certs/wikijs.crt  
-/etc/ssl/private/wikijs.key  
-/etc/ssl/certs/CA.crt  
-```  
-See [Self-signed certificates](../../TemplateVM/wiki/06Certificates).Chapter 6.3.1.  
   
+/etc/ssl/certs/wikijs.crt (to be created).  
+/etc/ssl/certs/CA.crt  (already exists).  
+/etc/ssl/private/wikijs.key (to be created).  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create wikijs.key and wikijs.crt.  
+```  
+openssl genrsa  -out /etc/ssl/private/wikijs.key 4096  
+openssl req -new  -days 365 -key /etc/ssl/private/wikijs.key -out /etc/ssl/certs/wikijs.csr  
+openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs.crt -in /etc/ssl/certs/wikijs.csr  
+```    
 ## 5.3 Custom configuration.  
 - Site configuration folder.  
 `mkdir /etc/httpd/sites-available`  
@@ -34,7 +37,8 @@ Update httpd restore `/etc/httpd/conf.d/ssl.conf`.
 - Configure httpd.conf.  
 `vi /etc/httpd/conf/httpd.conf`  
 ```  
-#Add the line after "Listen 80".  
+#Add the line "Listen 443" after "Listen 80".  
+Listen 80  
 Listen 443  
 # Add at the end of the file.  
 Include /etc/httpd/sites-enabled  
