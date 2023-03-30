@@ -25,11 +25,11 @@ See [Self-signed certificates](../../TemplateVM/wiki/06Certificates).Chapter 6.3
 - Folder of sites taken into account by apache.  
 `mkdir /etc/httpd/sites-enabled`  
 - Move the default ssl.conf file.  
-`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
+`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available/ssl_ori.conf`  
 ```
 Be careful after update httpd.    
 Update httpd restore `/etc/httpd/conf.d/ssl.conf`.    
-`mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl-ori.conf`
+`mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl_ori.conf`
 ```  
 - Configure httpd.conf.  
 `vi /etc/httpd/conf/httpd.conf`  
