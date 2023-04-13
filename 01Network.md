@@ -122,3 +122,5 @@ New profiles: skip
 143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
 22/tcp (SSH)               ALLOW OUT   Anywhere  
 ```  
+Restart mail server.  
+`reboot` or `init6`  
