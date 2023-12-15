@@ -6,7 +6,7 @@
 
 ## 12-15-2023  
 ```  
-Everything is OK
+ALL is good ! 
 
 Almalinux 9.3
 Wikijs 2.5.300
