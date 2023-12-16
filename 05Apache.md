@@ -21,6 +21,9 @@ Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certif
 openssl genrsa  -out /etc/ssl/private/wikijs.key 4096  
 openssl req -new  -days 365 -key /etc/ssl/private/wikijs.key -out /etc/ssl/certs/wikijs.csr  
 openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs.crt -in /etc/ssl/certs/wikijs.csr  
+rm /etc/ssl/certs/wikijs.csr
+chmod 400 /etc/ssl/certs/wikijs.crt
+chmod 400 /etc/ssl/private/wikijs.key
 ```    
 ## 5.3 Custom configuration.  
 - Site configuration folder.  
