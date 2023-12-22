@@ -9,6 +9,6 @@
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|8- Backup|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|  
 # 8. Backup.  
 ## 8.1 Save the Wikijs database.  
-`mysqldump -u root -p wikijs > backup_wikijs.sql`  
+`mariadb-dump -u root -p wikijs > backup_wikijs.sql`  
 ## 8.2 Restore the Wikijs base.  
-`mysql -u root wikijs < backup_wikijs.sql`  
+`mariadb -u root wikijs < backup_wikijs.sql`  
