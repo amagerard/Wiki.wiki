@@ -1,6 +1,6 @@
 [Almalinux](../../TemplateVM/wiki/home)  
   
-[Return to the list of wikis](./00Wiki)  
+[Return to the list of wikis](./home)  
   
 ### Almalinux/Wikijs  
 |[1- Network](./01Network)|[2- NodejsRedis](./02NodejsRedis)|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|[5- Apache](./05Apache)|  
