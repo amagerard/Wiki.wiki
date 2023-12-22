@@ -74,8 +74,8 @@ All is "OK".
   
 ## 4.6 Backup Mariadb.  
 ### 4.6.1 Save the xwiki database.  
-`mysqldump -u root -p xwiki > backup_xwiki.sql`  
+`mariadb-dump -u root -p xwiki > backup_xwiki.sql`  
 ### 4.6.2  Restore the xwiki base.  
-`mysql -u root xwiki < backup_xwiki.sql`  
+`mariadb -u root xwiki < backup_xwiki.sql`  
   
   
