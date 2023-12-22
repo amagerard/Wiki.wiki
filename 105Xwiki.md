@@ -30,7 +30,7 @@ password: 641fqAB4d
 ```  
   
  <!-- Configuration for the default database.  
- X --> X   (removing arrow before line below)  
+X --> X   (removing arrow before line below)  
 <property name="hibernate.connection.url">jdbc:hsqldb:file:${environment.permanentDirectory}/database/xwiki_db;shutdown=true</property>  
     <property name="hibernate.connection.username">sa</property>  
     <property name="hibernate.connection.password"></property>  
@@ -67,7 +67,7 @@ password: 641fqAB4d
     <mapping resource="instance.hbm.xml"/>  
     <mapping resource="notification-filter-preferences.hbm.xml"/>  
     <mapping resource="mailsender.hbm.xml"/>  
-X --> X  (removing arrow after line above)  
+X -->  X  (removing arrow after line above)  
 ```  
 The hibernate.cfg.xml file is very important because if there is a syntax error like a forgotten arrow, your xwiki will not start.  
   
