@@ -1,12 +1,12 @@
-  
-  
-  
 [Almalinux](../../TemplateVM/wiki/home)  
+  
+[Return to the list of wikis](./00Wiki)  
+  
 ### Almalinux/Wikijs  
   
-|1- Network|[2- NodejsRedis](./02NodejsRedis)|[3- MariaDB](./03MariaDB)|[4- Wikijs](./04Wikijs)|[5- Apache](./05Apache)|  
-|:---|:---|:---|:---|:---|   
-|[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10- Troubleshoots](./10Troubleshoots)|    
+|1- Network|[2- NodejsRedis](./02NodejsRedis)|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|[5- Apache](./05Apache)|  
+|:---|:---|:---|:---|:---|  
+|[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|  
 # 1. Network.  
 ## 1.1 Prerequisites.  
 - VM WikiJs is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
@@ -18,20 +18,19 @@ The status of selinux is 'permissive.
 ```  
 @reboot root setenforce 0  
 ```  
-The 2 subnets were created by pfsense.  
-DNS:&nbsp;&nbsp;  `192.168.90.0/24`   
-SERVER:&nbsp;&nbsp;  `192.168.60.0/24`  
+The 2 subnets `192.168.90.0/24` and `192.168.60.0/24`  
+were created by pfsense.  
 If you are an apprentice, you can put all the servers in the same subnet.  
   
 Uninstall msmtp if you are using a mail server.  
 `dnf remove msmtp`  
   
-## 1.2 Network configuration.  
+## 1.2 Network Setup.  
 This procedure is based on this example.  
-wikijs server ip :&nbsp;&nbsp; `192.168.60.50`  
-Gateway :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.254`  
-dns1 server ip :&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
-Mail server ip :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41`  
+IP wikijs :&nbsp;&nbsp; `192.168.60.50/24`  
+Gateway :&nbsp;&nbsp; `192.168.60.254`  
+Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41/24`  
+Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41/24`  
 Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`  
 Servers name:  
 `wikijs.ol26modk.com`  
@@ -69,7 +68,7 @@ ONBOOT="yes
 #  
 ### mode dhcp ------  
 #BOOTPROTO="dhcp"  
-#  
+# /  
 ### mode static -------  
 BOOTPROTO="none"  
 IPADDR=192.168.60.50  
@@ -122,5 +121,6 @@ New profiles: skip
 143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
 22/tcp (SSH)               ALLOW OUT   Anywhere  
 ```  
-Restart Wikijs server.  
-`reboot` or `init6`  
+  
+  
+  
