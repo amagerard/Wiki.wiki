@@ -1,4 +1,4 @@
-Almalinux](../../TemplateVM/wiki/home)  
+[Almalinux](../../TemplateVM/wiki/home)  
   
 [Return to the list of wikis](./home)  
   
