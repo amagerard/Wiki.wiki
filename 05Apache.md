@@ -1,10 +1,11 @@
-  
-  
 [Almalinux](../../TemplateVM/wiki/home)  
+  
+[Return to the list of wikis](./00Wiki)  
+  
 ### Almalinux/Wikijs  
-|[1- Network](./01Network)|[2- NodejsRedis](./02NodejsRedis)|[3- MariaDB](./03MariaDB)|[4- Wikijs](./04Wikijs)|5- Apache|  
-|:---|:---|:---|:---|:---|  
-|[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10- Troubleshoots](./10Troubleshoots)|     
+|[1- Network](./01Network)|[2- NodejsRedis](./02NodejsRedis)|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|5- Apache|  
+|:---|:---|:---|:---|:---|   
+|[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|   
 # 5. Apache(s)  
   
 ## 5.1 Installation.  
@@ -12,44 +13,32 @@
 `dnf install httpd mod_ssl`  
 ## 5.2 Certificates.  
 You need to create an RSA self-signed certificate.  
-  
-/etc/ssl/certs/wikijs.crt (to be created).  
-/etc/ssl/certs/CA.crt  (already exists).  
-/etc/ssl/private/wikijs.key (to be created).  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create wikijs.key and wikijs.crt.  
 ```  
-openssl genrsa  -out /etc/ssl/private/wikijs.key 4096  
-openssl req -new  -days 365 -key /etc/ssl/private/wikijs.key -out /etc/ssl/certs/wikijs.csr  
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs.crt -in /etc/ssl/certs/wikijs.csr  
-rm /etc/ssl/certs/wikijs.csr
-chmod 400 /etc/ssl/certs/wikijs.crt
-chmod 400 /etc/ssl/private/wikijs.key
-```    
+/etc/ssl/certs/wikijs.crt  
+/etc/ssl/private/wikijs.key  
+/etc/ssl/certs/CA.crt  
+```  
+See [Self-signed certificates](../../TemplateVM/wiki/06Certificates).Chapter 6.3.1.  
+  
 ## 5.3 Custom configuration.  
 - Site configuration folder.  
 `mkdir /etc/httpd/sites-available`  
 - Folder of sites taken into account by apache.  
-`mkdir /etc/httpd/sites-enabled`  
+`mkdir /etc/httpd/sites-enable`  
 - Move the default ssl.conf file.  
-`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available/ssl_ori.conf`  
-```
-Be careful after update httpd.    
-Update httpd restore `/etc/httpd/conf.d/ssl.conf`.    
-`mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl_ori.conf`
-```  
+`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
 - Configure httpd.conf.  
 `vi /etc/httpd/conf/httpd.conf`  
 ```  
-#Add the line "Listen 443" after "Listen 80".  
-Listen 80  
+#Add the line after "Listen 80".  
 Listen 443  
 # Add at the end of the file.  
-Include /etc/httpd/sites-enabled  
+Include /etc/httpd/sites-enable  
 ```  
 ## 5.4 Configuration wikijs.  
 vi /etc/httpd/sites-available/wikijs.conf  
 ```  
-# Virtualhost listening to Port 80  
+# Virtualhost listening to Port 80   
 <VirtualHost *:80>  
 ## Name of the server to which the VHOST must answer  
 ServerName wikijs.ol26modk.com  
@@ -90,8 +79,8 @@ ProxyPassReverse / http://127.0.0.1:3000/
 </VirtualHost>  
 ```  
   
-Create of the wikijs.conf link in the sites-enabled folder.  
-`ln -s /etc/httpd/sites-available/wikijs.conf /etc/httpd/sites-enabled/wikijs.conf`  
+Create of the wikijs.conf link in the sites-enable folder.  
+`ln -s /etc/httpd/sites-available/wikijs.conf /etc/httpd/sites-enable/wikijs.conf`  
   
 ## 5.5 Firewall.  
 See [Firewall](../../TemplateVM/wiki/03Firewall).  
