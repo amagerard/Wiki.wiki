@@ -12,4 +12,5 @@ See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).
 - Uninstalling GnomeShell.  
 `dnf groupremove  "Server with GUI"`  
 - Reinstall.  
-`dnf install setroubleshoot wget`  
+`dnf install setroubleshoot wget  open-vm-tools`  
+
