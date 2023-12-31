@@ -43,10 +43,10 @@ All done!
 ```  
 ## 4.3 Create xwiki database.  
 Create  wikijs database with user wikijs@locahost and  password: "641fqAB4d".  
-`mysql -u root -e "create database xwiki  default character set utf8mb4 collate utf8mb4_bin;"`  
-`mysql -u root -e "CREATE USER 'xwiki'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
-`mysql -u root -e "grant all privileges on *.* to xwiki@localhost;"`  
-`mysql -u root -e "flush privileges;"`  
+`mariadb -u root -e "create database xwiki  default character set utf8mb4 collate utf8mb4_bin;"`  
+`mariadb -u root -e "CREATE USER 'xwiki'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
+`mariadb -u root -e "grant all privileges on *.* to xwiki@localhost;"`  
+`mariadb -u root -e "flush privileges;"`  
   
 ## 4.4 Change version Mariadb.  
 For information.  
