@@ -43,8 +43,8 @@ All done!
 ```  
 ## 3.3 Create wikijs database.  
 Create  wikijs database with user wikijs@locahost and  password: "641fqAB4d".  
-`mysql -u root -e "create database wikijs  default character set utf8mb4 collate utf8mb4_bin;"`  
-`mysql -u root -e "CREATE USER 'wikijs'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
-`mysql -u root -e "grant all privileges on *.* to wikijs@localhost;"`  
-`mysql -u root -e "flush privileges;"`  
+`mariadb -u root -e "create database wikijs  default character set utf8mb4 collate utf8mb4_bin;"`  
+`mariadb -u root -e "CREATE USER 'wikijs'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
+`mariadb -u root -e "grant all privileges on *.* to wikijs@localhost;"`  
+`mariadb -u root -e "flush privileges;"`  
   
