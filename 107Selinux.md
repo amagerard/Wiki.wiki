@@ -23,7 +23,7 @@ Enable selinux enforcing.
 `setenforce 1`  
 
 Stop services.  
-`systemctl stop httpd`  
+`systemctl stop httpd`  
 `systemctl stop mariadb`  
 `systemctl stop tomcat`  
 
