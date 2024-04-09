@@ -39,11 +39,11 @@ ssl: false
 ## 4.4 First start.  
 `cd /opt/wikijs/wiki`  
 `node server`  
-Open  the url : `https://wikijs.domain` or `https://<Your IP>`  
+Open  the url : `http://wikijs.domain:3000` or `http://<Your IP>:3000`  
 Enter a `username@domain` for the administration and the password.  
 Example : `jean.emarre@ol26modk.com`  password : `876kijg4`  
-`https://wikijs.ol26modk.com`  
-The web page  `https://wikijs.ol26modk.com`   is now  accessible.  
+`http://wikijs.ol26modk.com:3000`  
+The web page  `http://wikijs.ol26modk.com:3000`   is now  accessible.  
 ## 4.5 Create the wikijs service.  
 Create a startup service for wikijs.  
 `vi  /etc/systemd/system/wikijs.service`  
