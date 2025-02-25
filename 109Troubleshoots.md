@@ -9,3 +9,12 @@
 |[6- Apache](./106Apache)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|9 Troubleshoots| |  
   
 # 9. TroubleShoots.  
+### Tuesday February 25, 2025 
+#### Updated Almalinux 9.5 
+Xwiki supports Java 21 version.  
+`dnf remove  java-latest-openjdk-headless`   
+`dnf install java-21-openjdk-headless` 
+ 
+#### Update of httpd install ssl.conf.  
+`rm /etc/httpd/conf.d/ssl.conf`  
+
