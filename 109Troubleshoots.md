@@ -13,7 +13,7 @@
 #### 9.1.1 Updated Almalinux 9.5 
 Xwiki supports Java 21 version.  
 `dnf remove  java-latest-openjdk-headless`   
-`dnf install java-21-openjdk-headless` 
+`dnf install java-21-openjdk-headless`  
 `systemctl restart tomcat`  
  
 #### 9.1.2 Update of httpd install ssl.conf.  
