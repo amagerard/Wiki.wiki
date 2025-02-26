@@ -51,7 +51,7 @@ cp /opt/tomcat_backup/webapps/manager/META-INF/context.xml /opt/tomcat/webapps/m
 cp /opt/tomcat_backup/webapps/host-manager/META-INF/context.xml  /opt/tomcat/webapps/host-manager/META-INF/context.xml  
 exit  
 
-systemctl restart tomcat  
+systemctl start tomcat  
 
 Check tomcat service.  
 Ip xwiki server : 192.168.60.44  
