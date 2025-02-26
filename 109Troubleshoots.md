@@ -26,6 +26,7 @@ You will no longer have enough free space on the partition /opt.
 lvextend -L+2G /dev/vgl0/opt  
 resize2fs /dev/vgl0/opt  
 
+systemctl stop tomcat  
 cd /opt  
 tar -cvf /opt/mybackup_tomcat.tar  tomcat  
 cd /opt/tomcat/webapps  
