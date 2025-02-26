@@ -64,8 +64,8 @@ cd /opt/tomcat/webapps
 tar -xvf /opt/mybackup_xwiki.tar xwiki  
 systemctl restart tomcat  
 
+Check xwiki.
 Ip xwiki server : 192.168.60.44  
-Check xwiki.  
 http://192.168.60.44:8080/xwiki  
 ```  
 
