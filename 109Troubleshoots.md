@@ -22,6 +22,10 @@ Xwiki supports Java 21 version.
 
 #### 9.1.3 Updated to tomcat 9.0.100.  
 ```   
+You will no longer have a free space on the partition /opt.  
+lvextend -L+2G /dev/vgl0/opt  
+resize2fs /dev/vgl0/opt  
+
 cd /opt  
 tar -cvf /opt/mybackup_tomcat.tar  tomcat  
 cd /opt/tomcat/webapps  
