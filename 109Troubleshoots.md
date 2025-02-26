@@ -30,7 +30,8 @@ mv /opt/tomcat  /opt/tomcat_backup
 
 mkdir /opt/tomcat  
 chown -R tomcat:tomcat tomcat  
-su - tomcat
+
+su - tomcat  
 wget -P /opt/tomcat https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.100/bin/apache-tomcat-9.0.100.tar.gz  
 tar xzvf /opt/tomcat/apache-tomcat-9.0.100.tar.gz -C /opt/tomcat --strip-components=1  
 chmod +x /opt/tomcat/bin/*.sh  
