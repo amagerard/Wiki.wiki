@@ -69,6 +69,62 @@ Check xwiki.
 Ip xwiki server : 192.168.60.44  
 http://192.168.60.44:8080/xwiki  
 ```  
+#### 9.1.3 Updated from  xwiki 15.10.1 to 16.10.4.  
+Tomcat version is 9.0.100.  
+Java version is 21.   
+
+```  
+systemctl stop tomcat  
+systemctl stop httpd  
+systemctl stop mariadb  
+
+cd /opt  
+tar -cvf /opt/mybackup_tomcat.tar  tomcat   
+cd /opt/tomcat/webapps  
+tar -cvf /opt/mybackup_xwiki.tar xwiki  
+mkdir tomcat_backup
+tar -xvf mybackup_tomcat.tar  -C /opt/tomcat_backup  --strip-components=1  
+
+su - tomcat
+cd webapps  
+rm -rf xwiki  
+
+wget -P /opt/tomcat https://nexus.xwiki.org/nexus/content/groups/public/org/xwiki/platform/xwiki-platform-distribution-war/16.10.4/xwiki-platform-distribution-war-16.10.4.war   
+mv /opt/tomcat/xwiki-platform-distribution-war-16.10.4.war /opt/tomcat/webapps/xwiki.war  
+exit   
+
+systemctl start tomcat  
+wait a few minutes.  
+systemctl stop tomcat  
+
+su - tomcat   
+rm /opt/tomcat/webapps/xwiki.war  
+
+
+cp /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml_backup  
+cp /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.cfg  /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.cfg_backup  
+cp /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.properties  /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.properties_backup  
+cp /opt/tomcat/webapps/xwiki/WEB-INF/web.xml  /opt/tomcat/webapps/xwiki/WEB-INF/web.xml_backup  
+
+cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/hibernate.cfg.xml /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml  
+cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/xwiki.cfg  /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.cfg  
+cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/xwiki.properties  /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.properties  
+cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/web.xml  /opt/tomcat/webapps/xwiki/WEB-INF/web.xml  
+
+wget -P /opt/tomcat/webapps/xwiki/WEB-INF/lib/ https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.2/mariadb-java-client-3.5.2.jar  
+exit  
+
+systemctl start tomcat  
+systemctl start httpd  
+systemctl start mariadb  
+
+http://192.168.60.44:8080/xwiki  
+Open a session.  
+
+Ugrade  XWiki Standard Flavor tor 16.4  
+Possible conflicts with old version. 
+```   
+
 
 
 
