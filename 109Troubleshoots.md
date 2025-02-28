@@ -94,7 +94,7 @@ mv /opt/tomcat/xwiki-platform-distribution-war-16.10.4.war /opt/tomcat/webapps/x
 exit   
 
 systemctl start tomcat  
-wait a few minute.  
+wait one minute.  
 systemctl stop tomcat  
 
 su - tomcat   
