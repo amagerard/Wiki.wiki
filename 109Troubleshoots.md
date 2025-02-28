@@ -123,6 +123,7 @@ Open a session.
 
 Ugrade  XWiki Standard Flavor tor 16.4  
 Possible conflicts with old version. 
+Choose automatically
 ```   
 
 
