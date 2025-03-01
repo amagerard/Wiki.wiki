@@ -21,23 +21,22 @@ Xwiki supports Java 21 version.
 `systemctl restart httpd`  
 
 #### 9.1.3 Updated to tomcat 9.0.100.  
-```   
 You will no longer have enough free space on the partition /opt.  
 lvextend -L+2G /dev/vgl0/opt  
 resize2fs /dev/vgl0/opt  
-
+  
 systemctl stop tomcat  
 cd /opt  
 tar -cvf /opt/mybackup_tomcat.tar  tomcat  
 cd /opt/tomcat/webapps  
 tar -cvf /opt/mybackup_xwiki.tar xwiki  
 mv /opt/tomcat  /opt/tomcat_backup  
-
+  
 mkdir /opt/tomcat  
 chown -R tomcat:tomcat tomcat  
-
+  
 su - tomcat  
-wget -P /opt/tomcat https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.100/bin/apache-tomcat-9.0.100.tar.gz  
+`wget -P /opt/tomcat https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.100/bin/apache-tomcat-9.0.100.tar.gz`  
 tar xzvf /opt/tomcat/apache-tomcat-9.0.100.tar.gz -C /opt/tomcat --strip-components=1  
 chmod +x /opt/tomcat/bin/*.sh  
 rm /opt/tomcat/apache-tomcat-9.0.100.tar.gz  
@@ -45,30 +44,30 @@ echo "export CATALINA_HOME="/opt/tomcat/"" >> /opt/tomcat/.bashrc
 cp /opt/tomcat/conf/tomcat-users.xml /opt/tomcat/conf/tomcat-users.xml_backup  
 cp /opt/tomcat/webapps/manager/META-INF/context.xml    /opt/tomcat/webapps/manager/META-INF/context.xml_backup  
 cp /opt/tomcat/webapps/manager/META-INF/context.xml    /opt/tomcat/webapps/manager/META-INF/context.xml_backup  
-
+  
 cp /opt/tomcat_backup/conf/tomcat-users.xml  /opt/tomcat/conf/tomcat-users.xml  
 cp /opt/tomcat_backup/webapps/manager/META-INF/context.xml /opt/tomcat/webapps/manager/META-INF/context.xml  
 cp /opt/tomcat_backup/webapps/host-manager/META-INF/context.xml  /opt/tomcat/webapps/host-manager/META-INF/context.xml  
 exit  
-
+  
 systemctl start tomcat  
-
+  
 Check tomcat service.  
 Ip xwiki server : 192.168.60.44  
-http://192.168.60.44:8080  
+`http://192.168.60.44:8080`  
 server status:  
 username=admin  
 password=D51mbtAB49!  
-
-
+  
+  
 cd /opt/tomcat/webapps  
 tar -xvf /opt/mybackup_xwiki.tar xwiki  
 systemctl restart tomcat  
-
-Check xwiki.
+  
+Check xwiki.  
 Ip xwiki server : 192.168.60.44  
-http://192.168.60.44:8080/xwiki  
-```  
+`http://192.168.60.44:8080/xwiki`  
+
 #### 9.1.4 Updated from  xwiki 15.10.1 to 16.10.4.  
 Tomcat version is 9.0.100.  
 Java version is 21.   
@@ -209,7 +208,8 @@ exit
 systemctl start tomcat  
 systemctl start httpd  
 systemctl start mariadb  
-  
+
+Ip xwiki server : 192.168.60.44    
 `http://192.168.60.44:8080/xwiki`  
 Open a session.  
   
@@ -229,7 +229,8 @@ xwiki.store.migration=0
 exit  
   
 systemctl start tomcat  
-  
+
+Ip xwiki server : 192.168.60.44  
 `http://192.168.60.44:8080/xwiki`  
 Open a session.  
 
