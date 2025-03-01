@@ -22,9 +22,11 @@ Xwiki supports Java 21 version.
 
 #### 9.1.3 Updated to tomcat 9.0.100.  
 You will no longer have enough free space on the partition /opt.  
+```  
 lvextend -L+2G /dev/vgl0/opt  
 resize2fs /dev/vgl0/opt  
-  
+```  
+```  
 systemctl stop tomcat  
 cd /opt  
 tar -cvf /opt/mybackup_tomcat.tar  tomcat  
@@ -36,7 +38,7 @@ mkdir /opt/tomcat
 chown -R tomcat:tomcat tomcat  
   
 su - tomcat  
-`wget -P /opt/tomcat https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.100/bin/apache-tomcat-9.0.100.tar.gz`  
+wget -P /opt/tomcat https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.100/bin/apache-tomcat-9.0.100.tar.gz  
 tar xzvf /opt/tomcat/apache-tomcat-9.0.100.tar.gz -C /opt/tomcat --strip-components=1  
 chmod +x /opt/tomcat/bin/*.sh  
 rm /opt/tomcat/apache-tomcat-9.0.100.tar.gz  
@@ -54,7 +56,7 @@ systemctl start tomcat
   
 Check tomcat service.  
 Ip xwiki server : 192.168.60.44  
-`http://192.168.60.44:8080`  
+http://192.168.60.44:8080  
 server status:  
 username=admin  
 password=D51mbtAB49!  
@@ -66,7 +68,8 @@ systemctl restart tomcat
   
 Check xwiki.  
 Ip xwiki server : 192.168.60.44  
-`http://192.168.60.44:8080/xwiki`  
+http://192.168.60.44:8080/xwiki  
+```  
 
 #### 9.1.4 Updated from  xwiki 15.10.1 to 16.10.4.  
 Tomcat version is 9.0.100.  
