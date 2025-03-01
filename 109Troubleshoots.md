@@ -125,7 +125,7 @@ Ugrade  XWiki Standard Flavor tor 16.4
 Possible conflicts with old version. 
 Choose automatically
 ```   
-Updated from xwiki 16.10.4 to 17.1.0  
+#### 9.1.5 Updated from xwiki 16.10.4 to 17.1.0  
   
 Tomcat version is 9.0.100.  
 Java version is 21  
