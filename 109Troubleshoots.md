@@ -89,7 +89,7 @@ su - tomcat
 cd webapps  
 rm -rf xwiki  
 
-wget -P /opt/tomcat https://nexus.xwiki.org/nexus/content/groups/public/org/xwiki/platform/xwiki-platform-distribution-war/16.10.4/xwiki-platform-distribution-war-16.10.4.war   
+wget -P /opt/tomcat `https://nexus.xwiki.org/nexus/content/groups/public/org/xwiki/platform/xwiki-platform-distribution-war/16.10.4/xwiki-platform-distribution-war-16.10.4.war`   
 mv /opt/tomcat/xwiki-platform-distribution-war-16.10.4.war /opt/tomcat/webapps/xwiki.war  
 exit   
 
@@ -111,7 +111,7 @@ cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/xwiki.cfg  /opt/tomcat/webapps/xwiki
 cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/xwiki.properties  /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.properties  
 cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/web.xml  /opt/tomcat/webapps/xwiki/WEB-INF/web.xml  
 
-wget -P /opt/tomcat/webapps/xwiki/WEB-INF/lib/ https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.2/mariadb-java-client-3.5.2.jar  
+wget -P /opt/tomcat/webapps/xwiki/WEB-INF/lib/ `https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.2/mariadb-java-client-3.5.2.jar`  
 exit  
 
 systemctl start tomcat  
@@ -172,7 +172,7 @@ password=D51mbtAB49!
   
 systemctl stop tomcat  
   
-2- pgrade  from xwiki 16.10.4 to 17.1.0  
+2- Upgrade  from xwiki 16.10.4 to 17.1.0  
   
 su - tomcat  
   
