@@ -172,7 +172,7 @@ mkdir tomcat_backup
 tar -xvf mybackup_tomcat.tar  -C /opt/tomcat_backup  --strip-components=1  
 ```  
 Before .  
-__1- Upgrade tomcat from 9.0.100 to 10.1.36.__  
+__9.1.5.1- Upgrade tomcat from 9.0.100 to 10.1.36.__  
 ```  
 rm -rf /opt/tomcat  
   
@@ -200,7 +200,7 @@ password=D51mbtAB49!
   
 systemctl stop tomcat  
 ```  
-__2- Upgrade  from xwiki 16.10.4 to 17.1.0.__  
+__9.1.5.2- Upgrade  from xwiki 16.10.4 to 17.1.0.__  
   
 ```  
 su - tomcat  
