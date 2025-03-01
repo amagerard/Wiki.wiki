@@ -165,7 +165,7 @@ cp /opt/tomcat_backup/webapps/host-manager/META-INF/context.xml  /opt/tomcat/web
 exit  
 systemctl restart tomcat  
 Ip xwiki server : 192.168.60.44  
-http://192.168.60.44:8080  
+`http://192.168.60.44:8080`  
 server status:  
 username=admin  
 password=D51mbtAB49!  
@@ -210,7 +210,7 @@ systemctl start tomcat
 systemctl start httpd  
 systemctl start mariadb  
   
-http://192.168.60.44:8080/xwiki  
+`http://192.168.60.44:8080/xwiki`  
 Open a session.  
   
 Update XWiki Standard Flavor tor 17.1  
@@ -230,7 +230,7 @@ exit
   
 systemctl start tomcat  
   
-http://192.168.60.44:8080/xwiki  
+`http://192.168.60.44:8080/xwiki`  
 Open a session.  
 
 
