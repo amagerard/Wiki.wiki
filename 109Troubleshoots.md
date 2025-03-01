@@ -111,6 +111,12 @@ cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/xwiki.properties  /opt/tomcat/webapp
 cp /opt/tomcat_backup/webapps/xwiki/WEB-INF/web.xml  /opt/tomcat/webapps/xwiki/WEB-INF/web.xml  
 
 wget -P /opt/tomcat/webapps/xwiki/WEB-INF/lib/ `https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.2/mariadb-java-client-3.5.2.jar`  
+
+vi /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.cfg  
+xwiki.store.migration=1  
+xwiki.store.migration.exitAfterEnd=0  
+xwiki.store.migration.databases=all  
+
 exit  
 
 systemctl start tomcat  
