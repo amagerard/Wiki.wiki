@@ -128,7 +128,25 @@ Open a session.
 
 Ugrade  XWiki Standard Flavor tor 16.4  
 Possible conflicts with old version. 
-Choose automatically
+Choose automatically  
+
+A the end.  
+systemctl stop tomcat  
+The services takes a few minutes to stop.  
+  
+su - tomcat  
+vi /opt/tomcat/webapps/xwiki/WEB-INF/xwiki.cfg  
+xwiki.store.migration=0  
+#xwiki.store.migration.exitAfterEnd=0  
+#xwiki.store.migration.databases=all  
+exit  
+  
+systemctl start tomcat  
+
+Ip xwiki server : 192.168.60.44  
+`http://192.168.60.44:8080/xwiki`  
+Open a session.  
+
 ```   
 #### 9.1.5 Updated from xwiki 16.10.4 to 17.1.0  
   
