@@ -69,7 +69,7 @@ Check xwiki.
 Ip xwiki server : 192.168.60.44  
 http://192.168.60.44:8080/xwiki  
 ```  
-#### 9.1.3 Updated from  xwiki 15.10.1 to 16.10.4.  
+#### 9.1.4 Updated from  xwiki 15.10.1 to 16.10.4.  
 Tomcat version is 9.0.100.  
 Java version is 21.   
 
