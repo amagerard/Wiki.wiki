@@ -44,7 +44,7 @@ ssl: false
 `node server` 
 
 You have installed on the wikijs server  GnomeShell and Firefox.  
-If this is not the case,   
+If it is not done,   
 you will need to open port 3000 for external http access.  
 
 From the Wikijs server,  
