@@ -1,12 +1,12 @@
-[Almalinux](../../TemplateVM/wiki/home)  
+[HOME](../../TemplateVM/wiki/home)  
   
-[Return to the list of wikis](./home)  
+[Return  to the list of wikis](./home)  
   
-### Almalinux/Xwiki  
+### RedHat/Xwiki  
   
 |[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|4- Mariadb|[5- Xwiki](./105Xwiki)|  
 |:---|:---|:---|:---|:---|  
-|[6- Apache](./106Apache)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
+|[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
 # 4. Mariadb  
   
 ## 4.1 Installation.  
@@ -48,34 +48,10 @@ Create  wikijs database with user wikijs@locahost and  password: "641fqAB4d".
 `mariadb -u root -e "grant all privileges on *.* to xwiki@localhost;"`  
 `mariadb -u root -e "flush privileges;"`  
   
-## 4.4 Change version Mariadb.  
-For information.  
-`vi /etc/yum.repos.d/mariadb.repo`  
-  
-```  
-[mariadb-main]  
-name = MariaDB Server  
-baseurl = https://dlm.mariadb.com/repo/mariadb-server/11.2.2/yum/rhel/9/x86_64  
-gpgkey = file:///etc/pki/rpm-gpg/MariaDB-Server-GPG-KEY  
-gpgcheck = 1  
-enabled = 1  
-module_hotfixes = 1  
-  
-```  
-Change 11.2.2 by another version.  
-`baseurl = https://dlm.mariadb.com/repo/mariadb-server/11.2.3/yum/rhel/9/x86_64`  
-And.  
-` dnf update `  
-  
-## 4.5 Update Mariadb.  
-For information.  
-`mariadb-upgrade -u  root -p`  
-All is "OK".  
-  
-## 4.6 Backup Mariadb.  
-### 4.6.1 Save the xwiki database.  
+## 4.4 Backup Mariadb.  
+### 4.4.1 Save the xwiki database.  
 `mariadb-dump -u root -p xwiki > backup_xwiki.sql`  
-### 4.6.2  Restore the xwiki base.  
+### 4.4.2  Restore the xwiki base.  
 `mariadb -u root xwiki < backup_xwiki.sql`  
   
   
