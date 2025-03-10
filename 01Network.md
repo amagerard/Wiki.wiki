@@ -98,8 +98,7 @@ Uninstall msmtp if you are using a mail server.
   Add the rules.  
   ```  
   ufw allow 'WWW Full'  
-  ufw allow OUT 'WWW Full'  
-   ```  
+ ```  
  `ufw status verbose`  
 ```  
 Status: active  
