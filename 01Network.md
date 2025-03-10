@@ -88,9 +88,10 @@ RedHat may ask you to make a new subscription.
   
 Uninstall msmtp if you are using a mail server.  
 `dnf remove msmtp`  
+
+`reboot`  
+
   
-Update :  
-`dnf  update`  
 ## 1.3 Firewall.  
   Take over the rules of the TemplateVM firewall.  
   See [Firewall Configuration](../../TemplateVM/wiki/03Firewall).  
