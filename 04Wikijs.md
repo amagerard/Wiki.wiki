@@ -43,7 +43,7 @@ ssl: false
 `cd /opt/wikijs/wiki`  
 `node server` 
 
-You have installed on the WikiJS server  GnomeShell and Firefox.  
+You have installed on the wikijs server  GnomeShell and Firefox.  
 
 From the Wikijs server,  
 open  the url : `http://wikijs.domain:3000` or `http://<Your IP>:3000`  
