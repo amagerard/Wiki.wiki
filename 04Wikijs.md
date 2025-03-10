@@ -19,8 +19,10 @@
 `mkdir wiki`  
 `tar xvzf wiki-js.tar.gz -C ./wiki`  
 `mv ./wiki/config.sample.yml ./wiki/config.yml`  
+`exit`  
   
 ## 4.3 Configuration.  
+`su - wikijs`  
 `vi ./wiki/config.yml`  
 ```  
 db:  
