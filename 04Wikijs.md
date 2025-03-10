@@ -44,6 +44,7 @@ ssl: false
 `node server` 
 
 You have installed on the WikiJS server  GnomeShell and Firefox.  
+
 From the Wikijs server,  
 open  the url : `http://wikijs.domain:3000` or `http://<Your IP>:3000`  
 Enter a `username@domain` for the administration and the password.  
