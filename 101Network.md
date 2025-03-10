@@ -1,57 +1,62 @@
-[Almalinux](../../TemplateVM/wiki/home)  
+[HOME](../../TemplateVM/wiki/home)  
   
 [Return to the list of wikis](./home)  
   
-### Almalinux/Xwiki  
+### RedHat/Xwiki  
   
 |1- Network|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
 |:---|:---|:---|:---|:---|  
-|[6- Apache](./106Apache)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
+|[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
 # 1. Network.  
 ## 1.1 Prerequisites.  
 - VM Xwiki is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
 - A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
-- A mail server is recommended. See [Mail-Installation](../../Mail/wiki/01Network).  
+  
+This is the Redhat 9.5 version.  
+RedHat may ask you to make a new subscription.  
+`subscription-manager register --username <username> --password <password> --auto-attach  --force`  
   
 Xwiki imposes prerequisites:  
-December 19, 2023  
-`https://www.xwiki.org/xwiki/bin/view/ReleaseNotes/Data/XWiki/15.10.1/`  
-- mariadb 11.2.2  
-- Tomcat 9.0.84  
+March 2, 2025  
+`https://www.xwiki.org/xwiki/bin/view/ReleaseNotes/Data/XWiki/17.1.0/`  
+- mariadb 11.7.2  
+- Tomcat 10.1.36  
 - java-21-openjdk  
-- mariadb-java-client-3.3.1.jar  
+- mariadb-java-client-3.5.2.jar  
   
-The status of selinux is 'permissive.  
+The status of selinux is `permissive`.  
+`getenforce`  
+If the command result is  `Enforcing` you must pass it as permissive.  
+  
 `vi /etc/crontab`  
 ```  
 @reboot root setenforce 0  
 ```  
-The 2 subnets `192.168.90.0/24` and `192.168.60.0/24`  
-were created by pfsense.  
-If you are an apprentice, you can put all the servers in the same subnet.  
   
-Uninstall msmtp if you are using a mail server.  
-`dnf remove msmtp`  
+Xwiki and tomcat need 6G disk space.  
+`lvextend -L+4G /dev/vgl0/opt`  
+`resize2fs /dev/vgl0/opt`  
+  
+Restart the server.  
+ `reboot`  
   
 ## 1.2 Network Setup.  
 This procedure is based on this example.  
-IP xwiki:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.44/24`  
-Gateway :&nbsp;&nbsp; `192.168.60.254`  
-Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41/24`  
-Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41/24`  
-Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`  
+My username is `teacher`.  
+IP xwiki:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.44/24`.  
+Gateway :&nbsp;&nbsp; `192.168.60.254`.  
+Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41/24`.  
+Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`.  
 Names Server:  
-`xwiki.ol26modk.com`  
-`dns1.ol26modk.com`  
-`mail.ol26modk.com`  
+`xwiki.ol26modk.com`.  
+`dns1.ol26modk.com`.  
   
 `vi /etc/hostname`  
 ```  
 xwiki  
 ```  
-Au prompt vous aurez : `<username>@xwiki`.  
+Au prompt vous aurez : `teacher@xwiki`.  
   
-This file is consulted before access to the Internet.  
 `vi /etc/hosts`  
 ```  
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
@@ -64,40 +69,32 @@ This file is consulted before access to the Internet.
  networking=yes  
  HOSTNAME=xwiki.ol26modk.com  
 ```  
-`vi /etc/sysconfig/network-scripts/ifcfg-eth0`  
-Put a “#” in front of the line to deactivate the dhcp and  
-remove the “#” for the static IP.  
-```  
-# config ethernet card -------  
-NAME=eth0  
-DEVICE=eth0  
-HWADDR="00:0C:29:F7:26:15"  
-ONBOOT="yes  
-#  
-### mode dhcp ------  
-#BOOTPROTO="dhcp"  
-#  
-### mode static -------  
-BOOTPROTO="none"  
-IPADDR=192.168.60.44  
-# prefix CIDR as netmask  
-PREFIX=24  
-GATEWAY=192.168.60.254  
-#  
-###  DNS  
-DNS1=192.168.90.41  
-#DNS2=  
-DOMAIN="ol26modk.com"  
-```  
-Do not forget to change the mac address of the network card.  
+Change Network.  
+Example:  
+IP: `192.168.60.44/24`.  
+Gateway: `192.168.60.254`.  
+Name Server: `192.168.90.41`.  
+Search domain: `ol26modk.com`.  
+`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.44/24`  
+`nmcli con mod eth0 ipv4.gateway 192.168.60.254`  
+`nmcli con mod eth0 ipv4.dns  192.168.90.41`  
+`nmcli con mod eth0 ipv4.dns-search  ol26modk.com`  
   
-Reset the network card.  
-`ifconfig eth0 0.0.0.0`  
-`systemctl restart NetworkManager`  
-`ifconfig`  
+Read the new network configuration.  
+`more /etc/NetworkManager/system-connections/eth0.nmconnection`  
+  
+Apply the new network configuration.  
+  
+ `ifconfig eth0 0.0.0.0`  
+ `systemctl restart NetworkManager`  
+ `ifconfig eth0`  
   
 Update :  
 `dnf  update`  
+  
+Restart the server.  
+`reboot`  
+  
 ## 1.3 Firewall.  
   Take over the rules of the TemplateVM firewall.  
   See [Firewall Configuration](../../TemplateVM/wiki/03Firewall).  
