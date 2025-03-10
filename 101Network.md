@@ -20,9 +20,9 @@ Xwiki imposes prerequisites:
 March 2, 2025  
 `https://www.xwiki.org/xwiki/bin/view/ReleaseNotes/Data/XWiki/17.1.0/`  
 - mariadb 11.7.2. 
-- Tomcat 10.1.36.  
+- tomcat 10.1.36.  
 - java-21-openjdk.  
-- Xwiki 17.1.0.
+- xwiki 17.1.0.
 - mariadb-java-client-3.5.2.jar.  
   
 The status of selinux is `permissive`.  
