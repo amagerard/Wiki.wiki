@@ -1,13 +1,13 @@
-[Almalinux](../../TemplateVM/wiki/home)  
+[HOME](../../TemplateVM/wiki/home)  
   
 [Return to the list of wikis](./home)  
   
-### Almalinux/Xwiki  
+### Redhat/Xwiki  
   
 |[1- Network](./101Network)|2- Java|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
-|:---|:---|:---|:---|:---|   
-|[6- Apache](./106Apache)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
+|:---|:---|:---|:---|:---|  
+|[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
   
 # 2. Java  
-Installation of java (here the latest version is 21).  
-`dnf install java-latest-openjdk-headless.x86_64`  
+Java installation.  
+`dnf install java-21-openjdk-headless`  
