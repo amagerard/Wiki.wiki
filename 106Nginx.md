@@ -194,8 +194,6 @@ Create the link of the tomcat.conf file in the sites-enabled folder.
 Change rules on the firewall.  
 ```  
 ufw allow "WWW Full"  
-ufw allow OUT "WWW Full"  
-ufw reload  
 ```  
   
 Delete rule 8080.  
