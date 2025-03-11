@@ -63,16 +63,14 @@ After=network.target
   
 [Service]  
 Type=simple  
-WorkingDirectory=/opt/wikijs/wiki  
-  
-ExecStart=/usr/bin/node  server  
-ExecStop=/bin/kill -15 $MAINPID  
-  
-user=wikijs  
+# Maybe in future versions there will be no options to the node command.  
+ExecStart=/usr/bin/node --openssl-config=' '  server  
+Restart=always  
+# Consider creating a dedicated user for Wiki.js here:  
+User=wikijs  
 Group=wikijs  
-UMask=0007  
-Restart=on-failure  
-RestartSec=10  
+Environment=NODE_ENV=production  
+WorkingDirectory=/opt/wikijs/wiki/  
   
 [Install]  
 WantedBy=multi-user.target  
