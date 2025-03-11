@@ -35,7 +35,7 @@ setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs.key
 setfacl  -m u:nginx:r  /etc/pki/tls/private/CA.key  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs.crt  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
-
+```  
   
 This procedure is based on this example.  
 IP wikijs:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50/24`  
