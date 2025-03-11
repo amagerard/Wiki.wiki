@@ -37,7 +37,7 @@ setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs.key
 setfacl  -m u:nginx:r  /etc/pki/tls/private/CA.key  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs.crt  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
-
+```  
 ## 5.2 Listen wikijs to 127.0.0.1.  
 `su - wikijs`  
 `vi ./wiki/config.yml`  
