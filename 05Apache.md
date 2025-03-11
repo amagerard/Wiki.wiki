@@ -220,7 +220,6 @@ ufw reload
 
 
 
-```  
 ## 5.3 Custom configuration.  
 - Site configuration folder.  
 `mkdir /etc/httpd/sites-available`  
