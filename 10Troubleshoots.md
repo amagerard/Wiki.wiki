@@ -5,14 +5,15 @@
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|10- Troubleshoots|  
 
-## 03-11-2025
-Redhat 9.5  
-MariaDB 11.7.2  
-Node v20.18.3  
-Wikijs 2.5.306 
-Nginx replaces apache
+## 03-11-2025.  
+This is a new installation.  
+Redhat 9.5.  
+MariaDB 11.7.2.  
+Node v20.18.3.  
+Wikijs 2.5.306.   
+Nginx replaces apache.
 
-## 07-04-2024  
+## 07-04-2024.  
 ```  
 ALL is good ! 
 
@@ -25,7 +26,7 @@ Apache 2.4.57-8
 ```  
 
 
-## 12-15-2023  
+## 12-15-2023.  
 ```  
 ALL is good ! 
 
