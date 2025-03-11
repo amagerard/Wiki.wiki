@@ -9,6 +9,8 @@
 |6- Nginx|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
   
 # 6. Nginx.  
+
+## 5.1 Installation. 
   
 Access to xwiki with nginx from outside in secure mode.  
 `dnf install nginx`  
@@ -38,15 +40,12 @@ setfacl  -m u:nginx:r  /etc/pki/tls/private/CA.key
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/xwiki.crt  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
 ```  
-  
+## 5.2 Custom configuration.   
 This procedure is based on this example.  
 IP xwiki:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.44/24`  
 Name Server:  
 `xwiki.ol26modk.com`  
-  
-- Configure nginx.conf.  
-  
-Custom configuration of nginx.  
+ 
 Site configuration file.  
 `mkdir /etc/nginx/sites-available`  
 Sites folder seen by  nginx.  
