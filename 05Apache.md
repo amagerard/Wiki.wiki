@@ -6,30 +6,36 @@
 |[1- Network](./01Network)|[2- NodejsRedis](./02NodejsRedis)|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|5- Apache|  
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|   
-# 5. Apache(s)  
+# 5. Nginx.  
   
-## 5.1 Installation.  
-`dnf install httpd`  
-`dnf install httpd mod_ssl`  
-## 5.2 Certificates.  
+Access to wikijs with nginx from outside in secure mode.  
+`dnf install nginx`  
+  
 You need to create an RSA self-signed certificate.  
 ```  
-/etc/ssl/certs/wikijs.crt  
-/etc/ssl/private/wikijs.key  
-/etc/ssl/certs/CA.crt  
+/etc/ssl/certs/wikijs.crt  (to be created).  
+/etc/ssl/private/wikijs.key  (to be created).  
+/etc/ssl/certs/CA.crt  (already exists).  
 ```  
-See [Self-signed certificates](../../TemplateVM/wiki/06Certificates).Chapter 6.3.1.  
-
+Follow the  [Certificates](../../TemplateVM/wiki/06Certificates)  procedure Chapter 6.3.1.  
+  
 ```  
 openssl genrsa  -out /etc/ssl/private/wikijs.key 4096  
 openssl req -new  -days 365 -key /etc/ssl/private/wikijs.key -out /etc/ssl/certs/wikijs.csr  
 openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs.crt -in /etc/ssl/certs/wikijs.csr  
-rm /etc/ssl/certs/wikijs.csr  
 chmod 400 /etc/ssl/certs/wikijs.crt  
+chmod 400 /etc/ssl/certs/CA.crt  
 chmod 400 /etc/ssl/private/wikijs.key  
-```  
-
+chmod 400 /etc/ssl/private/CA.key  
   
+```  
+Add permission nginx.  
+```  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/CA.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
+```  
 ## 5.3 Custom configuration.  
 - Site configuration folder.  
 `mkdir /etc/httpd/sites-available`  
