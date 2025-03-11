@@ -37,9 +37,23 @@ setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs.key
 setfacl  -m u:nginx:r  /etc/pki/tls/private/CA.key  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs.crt  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
+
+## 5.2 Listen wikijs to 127.0.0.1.  
+`su - wikijs`  
+`vi ./wiki/config.yml`  
+Change bindIP 0.0.0.0 to 127.0.0.1.  
 ```  
+# ---------------------------------------------------------------------  
+# IP address the server should listen to  
+# ---------------------------------------------------------------------  
+# Leave 0.0.0.0 for all interfaces  
   
-## 5.2 Custom configuration.  
+bindIP: 127.0.0.1  
+```  
+`exit`  
+`systemctl restart wikijs`  
+  
+## 5.3 Custom configuration.  
 
 This procedure is based on this example.  
 IP wikijs:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50/24`  
@@ -199,7 +213,20 @@ ufw allow "WWW Full"  (already exists)
 
 ```  
 
-
+`ufw status verbose`  
+```  
+To                         Action      From  
+--                         ------      ----  
+80,443/tcp (WWW Full)      ALLOW IN    Anywhere  
+```  
+`netstat -pltn`  
+```  
+tcp        0      0 0.0.0.0:3000            0.0.0.0:*               LISTEN      222/node  
+tcp        0      0 0.0.0.0:443             0.0.0.0:*               LISTEN      9292/nginx: master  
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      9292/nginx: master  
+```  
+Open a session `http://wikijs.ol26modk.com/` from a remote machine.  
+You will no longer be able to log in remotely `http://wikijs.ol26modk.com:3000`  
 
 
 
