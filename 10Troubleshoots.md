@@ -1,9 +1,16 @@
-[Almalinux](../../TemplateVM/wiki/home)  
+[HOME](../../TemplateVM/wiki/home)  
 [Return to the list of wikis](./home)  
-### Almalinux/Wikijs  
-|[1- Network](./01Network)|[2- NodejsRedis](./02NodejsRedis)|[3- MariaDB](./03MariaDB)|[4- Wikijs](./04Wikijs)|[5- Apache](./05Apache)|  
+### Redhat/Wikijs  
+|[1- Network](./01Network)|[2- NodejsRedis](./02NodejsRedis)|[3- MariaDB](./03MariaDB)|[4- Wikijs](./04Wikijs)|[5- Nginx](./05Nginx)|  
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|10- Troubleshoots|  
+
+## 03-11-2025
+Redhat 9.5  
+MariaDB 11.7.2  
+Node v20.18.3  
+Wikijs 2.5.306 
+Nginx replaces apache
 
 ## 07-04-2024  
 ```  
