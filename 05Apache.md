@@ -42,7 +42,7 @@ IP wikijs:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50/24`
 Name Server:  
 `wikijs.ol26modk.com`  
   
-- Configure nginx.conf.  
+## 5.3 Custom configuration.  
   
 Custom configuration of nginx.  
 Site configuration file.  
