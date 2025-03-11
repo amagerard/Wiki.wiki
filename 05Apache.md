@@ -7,6 +7,8 @@
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|   
 # 5. Nginx.  
+
+## 5.1 Installation.  
   
 Access to wikijs with nginx from outside in secure mode.  
 `dnf install nginx`  
@@ -37,14 +39,14 @@ setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs.crt
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
 ```  
   
+## 5.2 Custom configuration.  
+
 This procedure is based on this example.  
 IP wikijs:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50/24`  
 Name Server:  
 `wikijs.ol26modk.com`  
   
-## 5.3 Custom configuration.  
   
-Custom configuration of nginx.  
 Site configuration file.  
 `mkdir /etc/nginx/sites-available`  
 Sites folder seen by  nginx.  
