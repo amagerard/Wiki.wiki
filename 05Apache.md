@@ -195,9 +195,8 @@ Create the link of the wikijs.conf file in the sites-enabled folder.
   
 Change rules on the firewall.  
 ```  
-ufw allow "WWW Full"  
-ufw allow OUT "WWW Full"  
-ufw reload  
+ufw allow "WWW Full"  (already exists)
+
 ```  
 
 
