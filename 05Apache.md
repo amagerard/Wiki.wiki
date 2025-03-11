@@ -57,6 +57,7 @@ Erase nginx.conf.
 ` > /etc/nginx/nginx.conf`  
 Edit nginx.conf.  
 `vi /etc/nginx/nginx.conf`  
+
 ```  
 # For more information on configuration, see:  
 #   * Official English Documentation: http://nginx.org/en/docs/  
@@ -124,7 +125,7 @@ http {
     include /etc/nginx/conf.d/*.conf;  
     include /etc/nginx/sites-enabled/*;  
 }  
-  
+
 ```  
 Edit wikijs.conf.  
 ` vi /etc/nginx/sites-available/wikijs.conf`  
