@@ -238,3 +238,14 @@ tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      
 ```  
 Open a session `http://wikijs.ol26modk.com/` from a remote machine.  
 You will no longer be able to log in remotely `http://wikijs.ol26modk.com:3000`  
+
+Delete the rule for port 3000.  
+`ufw status numbered`  
+```  
+[11] 3000                       ALLOW IN    192.168.80.0/29  
+
+```   
+`ufw delete 11`  
+
+
+
