@@ -85,9 +85,6 @@ RedHat may ask you to make a new subscription.
   
 `dnf  update`  
   
-
-`reboot`  
-
   
 ## 1.3 Firewall.  
   Take over the rules of the TemplateVM firewall.  
@@ -119,6 +116,8 @@ New profiles: skip
 143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
 22/tcp (SSH)               ALLOW OUT   Anywhere  
 ```  
-  
+Restart the server.  
+`reboot`    
+
   
   
