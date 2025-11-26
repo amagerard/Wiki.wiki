@@ -81,7 +81,7 @@ Apply the new network configuration.
 Update :  
   
 RedHat may ask you to make a new subscription.  
-`subscription-manager register --username <username> --password <password> --auto-attach  --force`  
+`subscription-manager register --username <username> --password <password>  --force`  
   
 `dnf  update`  
   
