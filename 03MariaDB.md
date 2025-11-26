@@ -54,6 +54,13 @@ Reload privilege tables now? [Y/n] y
 Cleaning up...  
 All done!  
 ```  
+Change password for `root@localhost`.  
+`mariadb -u root -p mysql`   
+Enter.  
+`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'XTG56AB50!';`  
+`exit`  
+
+
 ## 3.3 Create wikijs database.  
 Create  wikijs database with user wikijs@locahost and  password: "641fqAB4d".  
 `mariadb -u root -e "create database wikijs  default character set utf8mb4 collate utf8mb4_bin;"`  
