@@ -9,8 +9,8 @@
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|  
 # 1. Network.  
 ## 1.1 Prerequisites.  
-- VM WikiJs is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
-- A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
+- VM WikiJs is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/101Installation).  
+- A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/101Network).  
 
 ```  
 Novembre 26 ,2025.  
