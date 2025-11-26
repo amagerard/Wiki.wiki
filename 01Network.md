@@ -91,7 +91,7 @@ RedHat may ask you to make a new subscription.
   
 ## 1.3 Firewall.  
   Take over the rules of the TemplateVM firewall.  
-  See [Firewall Configuration](../../TemplateVM/wiki/03Firewall).  
+  See [Firewall Configuration](../../TemplateVM/wiki/103Firewall).  
   Add the rules.  
   ```  
   ufw allow 'WWW Full'  
