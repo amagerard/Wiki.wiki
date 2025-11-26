@@ -6,9 +6,9 @@
 |[1- Network](./01Network)|[2- NodejsRedis](./02NodejsRedis)|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|[5- Nginx](./05Nginx)|  
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|9- GnomeShell|[10 Troubleshoots](./10Troubleshoots)|  
-# 9. GnomeShell.  
+# 9. Gnome-Shell.  
 If you have set up the Gnome PowerShell graphics interface.  
-See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
+See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/109GnomeShell).  
   
 Uninstalling GnomeShell.  
 Restart without the graphical interface.  
@@ -19,11 +19,13 @@ Restart without the graphical interface.
 `dnf groupinstall  'Minimal Install'`  
 `dnf groupinstall  'Server'`  
   
+Disable web console.  
+`systemctl stop cockpit`  
+`systemctl disable --now  cockpit.socket`  
+`dnf remove  cockpit  cockpit-system cockpit-ws cockpit-storaged cockpit-podman `  
+  
 Remove GnomeShell.  
 `dnf groupremove  "Server with GUI"`  
   
 Remove Firewalld.  
 `dnf remove firewalld`  
-  
-Reinstall the missing packages.  
-`dnf install setroubleshoot wget open-vm-tools`  
