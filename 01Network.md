@@ -85,8 +85,6 @@ RedHat may ask you to make a new subscription.
   
 `dnf  update`  
   
-Uninstall msmtp if you are using a mail server.  
-`dnf remove msmtp`  
 
 `reboot`  
 
