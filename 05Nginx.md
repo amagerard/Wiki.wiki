@@ -59,7 +59,7 @@ Change bindIP 0.0.0.0 to 127.0.0.1.
 # ---------------------------------------------------------------------  
 # Leave 0.0.0.0 for all interfaces  
   
-bindIP: 127.0.0.1  
+bindIP : 127.0.0.1  
 ```  
 `exit`  
 `systemctl restart wikijs`  
