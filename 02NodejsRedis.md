@@ -22,4 +22,5 @@ New version 22:
 
 ## 2.2 redis.  
 `dnf install redis`  
+`dnf install https://rpms.remirepo.net/enterprise/10/modular/x86_64/redis-8.4.0-1.module_redis.8.4.el10.remi.x86_64.rpm`  
 `systemctl enable --now redis`  
