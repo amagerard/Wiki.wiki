@@ -24,7 +24,11 @@ Follow the  [Certificates](../../TemplateVM/wiki/106Certificates)  procedure Cha
 ```  
 openssl genrsa  -out /etc/ssl/private/wikijs-ecc.key 4096  
 openssl req -new  -days 365 -key /etc/ssl/private/wikijs-ecc.key -out /etc/ssl/certs/wikijs-ecc.csr  
+
+cp /etc/pki/tls openssl.cnf_ecc  /etc/pki/tls/openssl.cnf
+
 openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs-ecc.crt -in /etc/ssl/certs/wikijs-ecc.csr  
+
 chmod 400 /etc/ssl/certs/wikijs-ecc.crt  
 chmod 400 /etc/ssl/certs/CA-ecc.crt  
 chmod 400 /etc/ssl/private/wikijs-ecc.key  
