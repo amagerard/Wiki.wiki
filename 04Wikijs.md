@@ -41,11 +41,16 @@ ssl: false
 ## 4.4 First start.  
 
 `cd /opt/wikijs/wiki`  
-`node server` 
+`node server`   
+`CTRL + c` for exit.  
 
-You have installed on the wikijs server  GnomeShell and Firefox.  
-If it is not done,   
-you will need to open port 3000 for internal http access.  
+If you have installed on the wikijs server  GnomeShell and Firefox.  
+`http://localhost:3000`  
+ 
+From another computer.  
+`http:<IP>:3000`  
+
+You will need to open port 3000 for internal http access.  
 `ufw allow in from any to any port 3000`  
 
 From the Wikijs server,  
