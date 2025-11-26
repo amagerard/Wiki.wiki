@@ -19,7 +19,7 @@ Restore the wikijs database.
 `mariadb -u root -p wikijs < backup_wikijs.sql`  
   
 Restore only date.  
-`mariadb -u root -pwikijs < backup_wikijs_data.sql`  
+`mariadb -u root -p wikijs < backup_wikijs_data.sql`  
   
 Change password.  
 `mariadb -u root -p mysql`  
