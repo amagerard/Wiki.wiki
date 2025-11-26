@@ -8,7 +8,20 @@
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|8- Backup|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|  
 # 8. Backup.  
-## 8.1 Save the Wikijs database.  
-`mariadb-dump -u root -p wikijs > backup_wikijs.sql`  
-## 8.2 Restore the Wikijs base.  
-`mariadb -u root wikijs < backup_wikijs.sql`  
+
+ Save the wikijs database.  
+`mariadb-dump -u root  -p wikijs   > backup_wikijs.sql`  
+  
+Save only data.  
+`mariadb-dump -u root -p  --no-create-db --no-create-info wikijs  > backup_wikijs_data.sql`  
+  
+Restore the wikijs database.  
+`mariadb -u root -p wikijs < backup_wikijs.sql`  
+  
+Restore only date.  
+`mariadb -u root -pwikijs < backup_wikijs_data.sql`  
+  
+Change password.  
+`mariadb -u root -p mysql`  
+`MariaDB [mysql]> select user,host,password from mysql.user;`  
+`alter user 'username'@'localhost' identified by 'NewPassword';`  
