@@ -13,30 +13,30 @@
 Access to wikijs with nginx from outside in secure mode.  
 `dnf install nginx`  
   
-You need to create an RSA self-signed certificate.  
+You need to create an Elliptic Curve Cryptography self-signed certificate.  
 ```  
-/etc/ssl/certs/wikijs.crt  (to be created).  
-/etc/ssl/private/wikijs.key  (to be created).  
-/etc/ssl/certs/CA.crt  (already exists).  
+/etc/ssl/certs/wikijs-ecc.crt  (to be created).  
+/etc/ssl/private/wikijs-ecc.key  (to be created).  
+/etc/ssl/certs/CA-ecc.crt  (already exists).  
 ```  
-Follow the  [Certificates](../../TemplateVM/wiki/06Certificates)  procedure Chapter 6.3.1.  
+Follow the  [Certificates](../../TemplateVM/wiki/106Certificates)  procedure Chapter 6.3.2.  
   
 ```  
-openssl genrsa  -out /etc/ssl/private/wikijs.key 4096  
-openssl req -new  -days 365 -key /etc/ssl/private/wikijs.key -out /etc/ssl/certs/wikijs.csr  
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs.crt -in /etc/ssl/certs/wikijs.csr  
-chmod 400 /etc/ssl/certs/wikijs.crt  
-chmod 400 /etc/ssl/certs/CA.crt  
-chmod 400 /etc/ssl/private/wikijs.key  
-chmod 400 /etc/ssl/private/CA.key  
+openssl genrsa  -out /etc/ssl/private/wikijs-ecc.key 4096  
+openssl req -new  -days 365 -key /etc/ssl/private/wikijs-ecc.key -out /etc/ssl/certs/wikijs-ecc.csr  
+openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs-ecc.crt -in /etc/ssl/certs/wikijs-ecc.csr  
+chmod 400 /etc/ssl/certs/wikijs-ecc.crt  
+chmod 400 /etc/ssl/certs/CA-ecc.crt  
+chmod 400 /etc/ssl/private/wikijs-ecc.key  
+chmod 400 /etc/ssl/private/CA-ecc.key  
   
 ```  
 Add permission nginx.  
 ```  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/CA.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs.crt  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs-ecc.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/CA-ecc.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs-ecc.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-ecc.crt  
 ```  
 ## 5.2 Listen wikijs to 127.0.0.1.  
 `su - wikijs`  
@@ -164,8 +164,8 @@ server {
          root         /opt/wikijs/;  
          index  index.php index.html;  
 #  
-         ssl_certificate "/etc/ssl/certs/wikijs.crt";  
-         ssl_certificate_key "/etc/ssl/private/wikijs.key";  
+         ssl_certificate "/etc/ssl/certs/wikijs-ecc.crt";  
+         ssl_certificate_key "/etc/ssl/private/wikijs-ecc.key";  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
          ssl_ciphers PROFILE=SYSTEM;  
