@@ -21,20 +21,27 @@ You need to create an Elliptic Curve Cryptography self-signed certificate.
 ```  
 Follow the  [Certificates](../../TemplateVM/wiki/106Certificates)  procedure Chapter 6.3.2.  
   
+`openssl ecparam -name prime256v1 -genkey -noout -out /etc/ssl/private/wikijs-ecc.key`  
+`openssl req -new  -days 365 -key /etc/ssl/private/wikijs-ecc.key -out /etc/ssl/certs/wikijs-ecc.csr`  
 ```  
-openssl genrsa  -out /etc/ssl/private/wikijs-ecc.key 4096  
-openssl req -new  -days 365 -key /etc/ssl/private/wikijs-ecc.key -out /etc/ssl/certs/wikijs-ecc.csr  
+Country Name (2 letter code) [XX]:FR
+State or Province Name (full name) []:France
+Locality Name (eg, city) [Default City]:Versailles
+Organization Name (eg, company) [Default Company Ltd]:ol26modk
+Organizational Unit Name (eg, section) []:office
+Common Name (eg, your name or your server's hostname) []:wikijs.ol26modk.com
+Email Address []:support@ol26modk.com
+```  
 
-cp /etc/pki/tls openssl.cnf_ecc  /etc/pki/tls/openssl.cnf
+`cp /etc/pki/tls openssl.cnf_ecc  /etc/pki/tls/openssl.cnf`  
 
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs-ecc.crt -in /etc/ssl/certs/wikijs-ecc.csr  
+`openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs-ecc.crt -in /etc/ssl/certs/wikijs-ecc.csr`  
 
-chmod 400 /etc/ssl/certs/wikijs-ecc.crt  
-chmod 400 /etc/ssl/certs/CA-ecc.crt  
-chmod 400 /etc/ssl/private/wikijs-ecc.key  
-chmod 400 /etc/ssl/private/CA-ecc.key  
+`chmod 400 /etc/ssl/certs/wikijs-ecc.crt`  
+`chmod 400 /etc/ssl/certs/CA-ecc.crt`  
+`chmod 400 /etc/ssl/private/wikijs-ecc.key`  
+`chmod 400 /etc/ssl/private/CA-ecc.key`  
   
-```  
 Add permission nginx.  
 ```  
 setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs-ecc.key  
