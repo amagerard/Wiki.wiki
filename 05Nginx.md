@@ -52,14 +52,14 @@ setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-ecc.crt
 ## 5.2 Listen wikijs to 127.0.0.1.  
 `su - wikijs`  
 `vi ./wiki/config.yml`  
-Change bindIP 0.0.0.0 to 127.0.0.1.  
+Change bindIP: 0.0.0.0 to 127.0.0.1.  
 ```  
 # ---------------------------------------------------------------------  
 # IP address the server should listen to  
 # ---------------------------------------------------------------------  
 # Leave 0.0.0.0 for all interfaces  
   
-bindIP : 127.0.0.1  
+bindIP: 127.0.0.1  
 ```  
 `exit`  
 `systemctl restart wikijs`  
