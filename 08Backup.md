@@ -28,7 +28,7 @@ Change password.
 `MariaDB [mysql]> select user,host,password from mysql.user;`  
 `alter user 'username'@'localhost' identified by 'NewPassword';`  
 
-if you get this error message as a result of a restore.  
+If you get this error message as a result of a restore.  
 ```  
 ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
 ```  
