@@ -2,7 +2,7 @@
   
 [Return to the list of wikis](./home)  
   
-### RedHat/Wikijs  
+### RedHat10/Wikijs  
   
 |[1- Network](./01Network)|2- NodejsRedis|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|[5- Nginx](./05Nginx)|  
 |:---|:---|:---|:---|:---|  
