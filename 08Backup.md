@@ -14,14 +14,30 @@
   
 Save only data.  
 `mariadb-dump -u root -p  --no-create-db --no-create-info wikijs  > backup_wikijs_data.sql`  
-  
+
+
 Restore the wikijs database.  
 `mariadb -u root -p wikijs < backup_wikijs.sql`  
   
 Restore only date.  
 `mariadb -u root -p wikijs < backup_wikijs_data.sql`  
-  
+
+
 Change password.  
 `mariadb -u root -p mysql`  
 `MariaDB [mysql]> select user,host,password from mysql.user;`  
 `alter user 'username'@'localhost' identified by 'NewPassword';`  
+
+if you get this error message.
+```  
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+```  
+add  skip-grant-tables `/etc/my.cnf.d/server.cnf`.  
+`vi /etc/my.cnf.d/server.cnf/server`  
+```  
+[mysqld]
+skip-grant-tables  
+```  
+`systemctl restart mariadb`  
+
+
