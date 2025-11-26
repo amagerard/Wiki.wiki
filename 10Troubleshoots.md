@@ -5,6 +5,15 @@
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|10- Troubleshoots|  
 
+## 11-26-2025.  
+This is a new installation.  
+Redhat 10.1.  
+MariaDB 12.1.2.  
+Node 22.21.1.  
+Redis 8.4.0-1 
+Wikijs 2.5.308.   
+Nginx 1.26.3-1
+
 ## 03-11-2025.  
 This is a new installation.  
 Redhat 9.5.  
