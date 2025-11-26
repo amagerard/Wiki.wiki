@@ -15,8 +15,11 @@
 ```  
 Novembre 26 ,2025.  
 This is  the RedHat version 10.1  
-MariaDB-server-11.6.2  
-php 8.4  
+MariaDB-server-12.1.2  
+redis 8.4
+node 22
+nginx 1.26.3
+wikijs 2.5.308 
 ```  
   
 The status of selinux is 'permissive.  
