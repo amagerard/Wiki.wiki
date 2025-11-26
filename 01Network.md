@@ -2,7 +2,7 @@
   
 [Return to the list of wikis](./home)  
   
-### RedHat/Wikijs  
+### RedHat10/Wikijs  
   
 |1- Network|[2- NodejsRedis](./02NodejsRedis)|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|[5- Nginx](./05Nginx)|  
 |:---|:---|:---|:---|:---|  
@@ -13,11 +13,10 @@
 - A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
 
 ```  
-March 10 ,2025.  
-This is  the RedHat version 9.5  
+Novembre 26 ,2025.  
+This is  the RedHat version 10.1  
 MariaDB-server-11.6.2  
 php 8.4  
-It's not apache but nginx  
 ```  
   
 The status of selinux is 'permissive.  
