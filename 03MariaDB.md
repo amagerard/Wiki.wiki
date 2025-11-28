@@ -57,7 +57,7 @@ All done!
 Change password for `root@localhost`.  
 `mariadb -u root -p mysql`   
 Enter.  
-`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'XTG56AB50!';`  
+`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'X2m56AB50!';`  
 `exit`  
 
 
