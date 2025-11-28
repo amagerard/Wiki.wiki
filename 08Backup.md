@@ -28,16 +28,5 @@ Change password.
 `MariaDB [mysql]> select user,host,password from mysql.user;`  
 `alter user 'username'@'localhost' identified by 'NewPassword';`  
 
-If you get this error message as a result of a restore.  
-```  
-ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
-```  
-Add  skip-grant-tables into `/etc/my.cnf.d/server.cnf`.  
-`vi /etc/my.cnf.d/server.cnf`  
-```  
-[mysqld]
-skip-grant-tables  
-```  
-`systemctl restart mariadb`  
 
 
