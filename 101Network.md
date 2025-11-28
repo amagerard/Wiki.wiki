@@ -56,7 +56,7 @@ Names Server:
 ```  
 xwiki  
 ```  
-Au prompt vous aurez : `teacher@xwiki`.  
+At the prompt you will have : `teacher@xwiki`.  
   
 `vi /etc/hosts`  
 ```  
