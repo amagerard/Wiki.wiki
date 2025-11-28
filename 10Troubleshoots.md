@@ -11,7 +11,7 @@ If you get this error message.
 ```  
 ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
 ```  
-Use the same root password as for mariadb-secure.  
+Use the same root password as for mariadb-secure-installation.  
 
 Add  skip-grant-tables into `/etc/my.cnf.d/server.cnf`.  
 `vi /etc/my.cnf.d/server.cnf`  
