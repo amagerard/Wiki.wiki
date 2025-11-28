@@ -8,16 +8,6 @@
 |:---|:---|:---|:---|:---|  
 |[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|8- GnomeShell|[9 Troubleshoots](./109Troubleshoots)| |  
   
-[HOME](../../TemplateVM/wiki/home)  
-### RedHat/SambaAd  
-  
-|[01- Synoptic](./301ADserver)|[02- Samba-AD](./302SambaAD)|[03- PdnsRecursor](./304PdnsRecursor)| [04- Settings](./304Settings)|  
-|:---|:---|:---|:---|  
-|[05- Maintenance](./305Maintenance)|[06- Selinux](./306Selinux)|07- GnomeShell | |  
-|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|  |  
-  
-  
-  
 # 8. Gnome-Shell.  
 If you have set up the Gnome PowerShell graphics interface.  
 See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
