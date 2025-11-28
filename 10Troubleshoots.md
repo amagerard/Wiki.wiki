@@ -6,6 +6,36 @@
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|10- Troubleshoots|  
 
+## 11-28-2025.  
+If you get this error message.  
+```  
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+```  
+Use the same root password as for mariadb-secure.  
+
+Add  skip-grant-tables into `/etc/my.cnf.d/server.cnf`.  
+`vi /etc/my.cnf.d/server.cnf`  
+```  
+[mariadb]
+skip-grant-tables  
+```  
+`systemctl restart mariadb`  
+
+` mysql -u root -p`  
+```  
+MariaDB [(none)]> flush privileges;  
+MariaDB [(none)]> alter user 'root'@'localhost' identified by 'X2m56AB50!';
+MariaDB [(none)]> flush privileges;  
+MariaDB [(none)]> exit  
+```  
+Remove  skip-grant-tables into `/etc/my.cnf.d/server.cnf`.  
+`vi /etc/my.cnf.d/server.cnf`  
+```  
+[mariadb]
+#skip-grant-tables  
+```  
+`systemctl restart mariadb`  
+
 ## 11-26-2025.  
 This is a new installation.  
 Redhat 10.1.  
