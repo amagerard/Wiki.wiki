@@ -170,7 +170,7 @@ server {
 #  
 server {  
          listen       443 ssl;  
-          http2 on;
+         http2 on;
 #        listen       [::]:443 ssl http2;  
          server_name  _;  
          root         /opt/wikijs/;  
