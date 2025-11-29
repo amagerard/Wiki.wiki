@@ -76,14 +76,14 @@ Restart the service as many times until you no longer have selinux alert message
 After fixing all selinux alerts.  
 Check services.  
   
-```  
+
 `systemctl start mariadb`  
 `systemctl status mariadb`  
 `systemctl start nginx`  
 `systemctl status nginx`  
 `systemctl start tomcat`  
 `systemctl status tomcat`  
-```  
+
   
 But this is not enough.  
 Selinux blocks access to web applications.  
