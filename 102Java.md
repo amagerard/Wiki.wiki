@@ -2,7 +2,7 @@
   
 [Return to the list of wikis](./home)  
   
-### Redhat/Xwiki  
+### Redhat10/Xwiki  
   
 |[1- Network](./101Network)|2- Java|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
 |:---|:---|:---|:---|:---|  
