@@ -16,7 +16,7 @@
   
 ## 3.2 Installation Tomcat.  
 `su - tomcat`  
-`wget  -P /opt/tomcat  https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.14/bin/apache-tomcat-11.0.14.tar.gz  
+`wget  -P /opt/tomcat  https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.14/bin/apache-tomcat-11.0.14.tar.gz`  
   
 `tar xzvf /opt/tomcat/apache-tomcat-11.0.14.tar.gz -C /opt/tomcat --strip-components=1`  
 `chmod +x /opt/tomcat/bin/*.sh`  
