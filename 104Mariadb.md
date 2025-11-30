@@ -2,7 +2,7 @@
   
 [Return  to the list of wikis](./home)  
   
-### RedHat/Xwiki  
+### RedHat10/Xwiki  
   
 |[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|4- Mariadb|[5- Xwiki](./105Xwiki)|  
 |:---|:---|:---|:---|:---|  
@@ -12,6 +12,19 @@
 ## 4.1 Installation.  
 Mariadb update.  
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash -`  
+The mariadb-masxcale url is out of service.  
+Put enabled = 0 .   
+`vi /etc/yum.repos.d/mariadb.repo`  
+```  
+[mariadb-maxscale]  
+# To use the latest stable release of MaxScale, use "latest" as the version  
+# To use the latest beta (or stable if no current beta) release of MaxScale, use "beta" as the version  
+name = MariaDB MaxScale  
+baseurl = https://dlm.mariadb.com/repo/maxscale/latest/yum/rhel/10/x86_64  
+gpgkey = file:///etc/pki/rpm-gpg/MariaDB-MaxScale-GPG-KEY  
+gpgcheck = 1  
+enabled = 0  
+```  
 `dnf update`  
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
@@ -41,12 +54,20 @@ Reload privilege tables now? [Y/n] y
 Cleaning up...  
 All done!  
 ```  
+Change password for `root@localhost`.  
+`mariadb -u root -p mysql`   
+Enter.  
+`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'X2m56AB50!';`  
+`exit`  
+  
+  
 ## 4.3 Create xwiki database.  
+  
 Create  wikijs database with user wikijs@locahost and  password: "641fqAB4d".  
-`mariadb -u root -e "create database xwiki  default character set utf8mb4 collate utf8mb4_bin;"`  
-`mariadb -u root -e "CREATE USER 'xwiki'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
-`mariadb -u root -e "grant all privileges on *.* to xwiki@localhost;"`  
-`mariadb -u root -e "flush privileges;"`  
+`mariadb -u root -p -e "create database xwiki  default character set utf8mb4 collate utf8mb4_bin;"`  
+`mariadb -u root -p -e "CREATE USER 'xwiki'@'localhost' IDENTIFIED BY '641fqAB4d';"`  
+`mariadb -u root -p  -e "grant all privileges on *.* to xwiki@localhost;"`  
+`mariadb -u root -p -e "flush privileges;"`  
   
 ## 4.4 Backup Mariadb.  
 ### 4.4.1 Save the xwiki database.  
