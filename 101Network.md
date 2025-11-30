@@ -2,28 +2,26 @@
   
 [Return to the list of wikis](./home)  
   
-### RedHat/Xwiki  
+### RedHat10/Xwiki  
   
 |1- Network|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
 |:---|:---|:---|:---|:---|  
 |[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
 # 1. Network.  
 ## 1.1 Prerequisites.  
-- VM Xwiki is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
-- A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
+- VM Xwiki is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/101Installation).  
+- A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/101Network).  
   
-This is the Redhat 9.5 version.  
+This is the Redhat 10.1 version.  
 RedHat may ask you to make a new subscription.  
-`subscription-manager register --username <username> --password <password> --auto-attach  --force`  
+`subscription-manager register --username <username> --password <password>  --force`  
   
-Xwiki imposes prerequisites:  
-March 2, 2025  
-`https://www.xwiki.org/xwiki/bin/view/ReleaseNotes/Data/XWiki/17.1.0/`  
-- mariadb 11.7.2. 
-- tomcat 10.1.36.  
+November 28, 2025  
+- mariadb 12.1.2.  
+- tomcat 11.0.14.  
 - java-21-openjdk.  
-- xwiki 17.1.0.
-- mariadb-java-client-3.5.2.jar.  
+- xwiki 17.10.0.  
+- mariadb-java-client-3.5.6.jar.  
   
 The status of selinux is `permissive`.  
 `getenforce`  
@@ -56,7 +54,7 @@ Names Server:
 ```  
 xwiki  
 ```  
-At the prompt you will have : `teacher@xwiki`.  
+At the prompt you will have: `teacher@xwiki`.  
   
 `vi /etc/hosts`  
 ```  
@@ -98,7 +96,7 @@ Restart the server.
   
 ## 1.3 Firewall.  
   Take over the rules of the TemplateVM firewall.  
-  See [Firewall Configuration](../../TemplateVM/wiki/03Firewall).  
+  See [Firewall Configuration](../../TemplateVM/wiki/103Firewall).  
   Add the rules.  
   ```  
   ufw allow 8080/tcp  
