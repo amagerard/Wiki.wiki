@@ -2,50 +2,66 @@
   
 [Return to the list of wikis](./home)  
   
-### RedHat/Xwiki  
+### RedHat10/Xwiki  
   
 |[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
 |:---|:---|:---|:---|:---|  
 |6- Nginx|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
   
 # 6. Nginx.  
-
-## 5.1 Installation. 
+  
+## 5.1 Installation.  
   
 Access to xwiki with nginx from outside in secure mode.  
 `dnf install nginx`  
   
-You need to create an RSA self-signed certificate.  
+You need to create an Elliptic Curve Cryptography self-signed certificate.  
 ```  
-/etc/ssl/certs/xwiki.crt  (to be created).  
-/etc/ssl/private/xwiki.key  (to be created).  
-/etc/ssl/certs/CA.crt  (already exists).  
+/etc/ssl/certs/xwiki-ecc.crt  (to be created).  
+/etc/ssl/private/xwiki-ecc.key  (to be created).  
+/etc/ssl/certs/CA-ecc.crt  (already exists).  
 ```  
-Follow the  [Certificates](../../TemplateVM/wiki/06Certificates)  procedure Chapter 6.3.1.  
+Follow the  [Certificates](../../TemplateVM/wiki/106Certificates)  procedure Chapter 6.3.2.  
+  
+  
+`cp /etc/pki/tls/openssl.cnf_ecc /etc/pki/tls/openssl.cnf`  
+  
+`openssl ecparam -genkey -name prime256v1 -out /etc/ssl/private/xwiki-ecc.key`  
+  
+`openssl req -new  -days 365 -key /etc/ssl/private/xwiki-ecc.key -out /etc/ssl/certs/xwiki-ecc.csr`  
   
 ```  
-openssl genrsa  -out /etc/ssl/private/xwiki.key 4096  
-openssl req -new  -days 365 -key /etc/ssl/private/xwiki.key -out /etc/ssl/certs/xwiki.csr  
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/xwiki.crt -in /etc/ssl/certs/xwiki.csr  
-chmod 400 /etc/ssl/certs/xwiki.crt  
-chmod 400 /etc/ssl/certs/CA.crt  
-chmod 400 /etc/ssl/private/xwiki.key  
-chmod 400 /etc/ssl/private/CA.key  
+Country Name (2 letter code) [XX]:FR  
+State or Province Name (full name) []:France  
+Locality Name (eg, city) [Default City]:Versailles  
+Organization Name (eg, company) [Default Company Ltd]:ol26modk  
+Organizational Unit Name (eg, section) []:office  
+Common Name (eg, your name or your server's hostname) []:xwiki.ol26modk.com  
+Email Address []:support@ol26modk.com  
+```  
+  
+`openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/xwiki-ecc.crt -in /etc/ssl/certs/xwiki-ecc.csr`  
+  
+```  
+chmod 400 /etc/ssl/certs/xwiki-ecc.crt  
+chmod 400 /etc/ssl/certs/CA-ecc.crt  
+chmod 400 /etc/ssl/private/xwiki-ecc.key  
+chmod 400 /etc/ssl/private/CA-ecc.key  
   
 ```  
 Add permission nginx.  
 ```  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/xwiki.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/CA.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/xwiki.crt  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/xwiki-ecc.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/CA-ecc.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/xwiki-ecc.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-ecc.crt  
 ```  
-## 5.2 Custom configuration.   
+## 5.2 Custom configuration.  
 This procedure is based on this example.  
 IP xwiki:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.44/24`  
 Name Server:  
 `xwiki.ol26modk.com`  
- 
+  
 Site configuration file.  
 `mkdir /etc/nginx/sites-available`  
 Sites folder seen by  nginx.  
@@ -142,14 +158,15 @@ server {
 ## Settings for a TLS enabled server.  
 #  
 server {  
-         listen       443 ssl http2;  
+         listen       443 ssl;  
+         http2 on;  
 #        listen       [::]:443 ssl http2;  
          server_name  _;  
          root         /opt/tomcat/;  
          index  index.php index.html;  
 #  
-         ssl_certificate "/etc/ssl/certs/xwiki.crt";  
-         ssl_certificate_key "/etc/ssl/private/xwiki.key";  
+         ssl_certificate "/etc/ssl/certs/xwiki-ecc.crt";  
+         ssl_certificate_key "/etc/ssl/private/xwiki-ecc.key";  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
          ssl_ciphers PROFILE=SYSTEM;  
@@ -160,20 +177,27 @@ server {
 # Be careful,only the subnets below are allowed.  
 # restrictions access  tomcat and redirect to 8080  
         location / {  
-        proxy_set_header   X-Forwarded-For $remote_addr;  
-        proxy_set_header   Host $http_host;  
-        proxy_pass  http://127.0.0.1:8080;  
+        rewrite ^ $scheme://$server_name/xwiki$request_uri? permanent;  
+        }  
+  
+       location ^~ /xwiki {  
+       proxy_pass http://localhost:8080;  
+       proxy_set_header        X-Real-IP $remote_addr;  
+       proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;  
+       proxy_set_header        Host $http_host;  
+       proxy_set_header        X-Forwarded-Proto $scheme;  
+  
         allow 127.0.0.1;  
         allow 192.168.20.0/24;  
         allow 192.168.80.0/24;  
         deny all;  
         }  
   
-   # block access to files starting with.  
-             location ~ /\. {  
-             deny all; access_log off;  
-             log_not_found off;  
-              }  
+# block access to files starting with.  
+         location ~ /\. {  
+         deny all; access_log off;  
+         log_not_found off;  
+         }  
   
         error_page 404 /404.html;  
         location = /40x.html {  
@@ -199,9 +223,9 @@ ufw allow "WWW Full"
 Delete rule 8080.  
 `ufw status numbered`  
 ```  
-[ 9] 8080/tcp                   ALLOW IN    Anywhere  
+[n] 8080/tcp                   ALLOW IN    Anywhere  
 ```  
-`ufw delete 9`  
+`ufw delete n`  
   
 `ufw status verbose`  
 ```  
