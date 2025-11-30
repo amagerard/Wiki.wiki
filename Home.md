@@ -10,6 +10,6 @@
 |:---|:---|:---|:---|:---|  
 |[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
 
-Update on March 10, 2025.  
+Update on November 30, 2025.  
 
   
