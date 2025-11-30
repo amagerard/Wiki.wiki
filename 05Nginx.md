@@ -187,10 +187,13 @@ server {
 #  
 # Be careful,only the subnets below are allowed.  
 # restrictions access  tomcat and redirect to 8080  
-        location / {  
-        proxy_set_header   X-Forwarded-For $remote_addr;  
-        proxy_set_header   Host $http_host;  
-        proxy_pass  http://127.0.0.1:3000;  
+        location / {   
+        proxy_pass http://localhost:3000;  
+        proxy_set_header        X-Real-IP $remote_addr;  
+        proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;  
+        proxy_set_header        Host $http_host;  
+        proxy_set_header        X-Forwarded-Proto $scheme;  
+
         allow 127.0.0.1;  
         allow 192.168.20.0/24;  
         allow 192.168.80.0/24;  
