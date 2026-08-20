@@ -237,8 +237,8 @@ Create the link of the wikijs.conf file in the sites-enabled folder.
   
 Change rules on the firewall.  
 ```  
-ufw allow "WWW Full"  (already exists)  
-https://wikijs.ol26modk.com/e/fr/Wiki/wiki/01Network  
+ufw allow "WWW Full"   
+ 
 ```  
   
 `ufw status verbose`  
