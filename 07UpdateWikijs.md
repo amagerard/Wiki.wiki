@@ -16,7 +16,7 @@
 - Delete.  
 `rm -rf ./wiki/*`  
 - Download.  
-Check the last version `https://github.com/requarks/wiki/releases/`.  
+Look for the lastest  version `https://github.com/requarks/wiki/releases/`.  
 `wget  https://github.com/requarks/wiki/releases/download/v2.5.314/wiki-js.tar.gz`  
 - Extract.  
 `tar xzf wiki-js.tar.gz -C ./wiki`  
