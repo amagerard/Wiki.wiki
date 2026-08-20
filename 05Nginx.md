@@ -233,6 +233,7 @@ server {
 ```  
 Create the link of the wikijs.conf file in the sites-enabled folder.  
 `ln -s /etc/nginx/sites-available/wikijs.conf /etc/nginx/sites-enabled/wikijs.conf`  
+
 `systemctl enable --now nginx`  
   
 Change rules on the firewall.  
