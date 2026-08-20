@@ -6,6 +6,10 @@
 |:---|:---|:---|:---|:---|   
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|10- Troubleshoots|  
 
+## 08-20-2026.   
+ML-DSA-65 SSL certificate.  
+Module-Lattice-Based Digital Signature Algorithm - niveau 65.  
+
 ## 11-28-2025.  
 If you get this error message.  
 ```  
