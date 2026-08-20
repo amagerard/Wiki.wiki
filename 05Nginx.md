@@ -4,50 +4,52 @@
   
 ### RedHat10/Wikijs  
 |[1- Network](./01Network)|[2- NodejsRedis](./02NodejsRedis)|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|5- Nginx|  
-|:---|:---|:---|:---|:---|   
-|[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|   
+|:---|:---|:---|:---|:---|  
+|[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|  
 # 5. Nginx.  
-
+  
 ## 5.1 Installation.  
   
 Access to wikijs with nginx from outside in secure mode.  
 `dnf install nginx`  
   
-You need to create an Elliptic Curve Cryptography self-signed certificate.  
-```  
-/etc/ssl/certs/wikijs-ecc.crt  (to be created).  
-/etc/ssl/private/wikijs-ecc.key  (to be created).  
-/etc/ssl/certs/CA-ecc.crt  (already exists).  
-```  
-Follow the  [Certificates](../../TemplateVM/wiki/106Certificates)  procedure Chapter 6.3.2.  
+You need to create an post-quantum digital signature self-signed certificate.  
+__August 20, 2026, the Google Chrome, Chromium and Brave browsers support ML-DSA-65__.  
   
-`openssl ecparam -name prime256v1 -genkey -noout -out /etc/ssl/private/wikijs-ecc.key`  
-`openssl req -new  -days 365 -key /etc/ssl/private/wikijs-ecc.key -out /etc/ssl/certs/wikijs-ecc.csr`  
 ```  
-Country Name (2 letter code) [XX]:FR
-State or Province Name (full name) []:France
-Locality Name (eg, city) [Default City]:Versailles
-Organization Name (eg, company) [Default Company Ltd]:ol26modk
-Organizational Unit Name (eg, section) []:office
-Common Name (eg, your name or your server's hostname) []:wikijs.ol26modk.com
-Email Address []:support@ol26modk.com
+/etc/ssl/certs/wikijs-mldsa.crt  (to be created).  
+/etc/ssl/private/wikijs-mldsa.key  (to be created).  
+/etc/ssl/certs/CA-mldsa.crt  (already exists).  
 ```  
-
-`cp /etc/pki/tls openssl.cnf_ecc  /etc/pki/tls/openssl.cnf`  
-
-`openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs-ecc.crt -in /etc/ssl/certs/wikijs-ecc.csr`  
-
-`chmod 400 /etc/ssl/certs/wikijs-ecc.crt`  
-`chmod 400 /etc/ssl/certs/CA-ecc.crt`  
-`chmod 400 /etc/ssl/private/wikijs-ecc.key`  
-`chmod 400 /etc/ssl/private/CA-ecc.key`  
+Follow the  [Certificates](../../TemplateVM/wiki/106Certificates)  procedure Chapter 6.3.3.  
+  
+`openssl genpkey -algorithm mldsa65 -out /etc/ssl/private/wikijs-mldsa.key`  
+`openssl req -new  -days 365 -key /etc/ssl/private/wikijs-mldsa.key -out /etc/ssl/certs/wikijs-mldsa.csr`  
+```  
+Country Name (2 letter code) [XX]:FR  
+State or Province Name (full name) []:France  
+Locality Name (eg, city) [Default City]:Versailles  
+Organization Name (eg, company) [Default Company Ltd]:ol26modk  
+Organizational Unit Name (eg, section) []:office  
+Common Name (eg, your name or your server's hostname) []:wikijs.ol26modk.com  
+Email Address []:support@ol26modk.com  
+```  
+  
+`cp /etc/pki/tls/openssl.cnf_mldsa  /etc/pki/tls/openssl.cnf`  
+  
+`openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/wikijs-mldsa.crt -in /etc/ssl/certs/wikijs-mldsa.csr`  
+  
+`chmod 400 /etc/ssl/certs/wikijs-mldsa.crt`  
+`chmod 400 /etc/ssl/certs/CA-mldsa.crt`  
+`chmod 400 /etc/ssl/private/wikijs-mldsa.key`  
+`chmod 400 /etc/ssl/private/CA-mldsa.key`  
   
 Add permission nginx.  
 ```  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs-ecc.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/CA-ecc.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs-ecc.crt  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-ecc.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/wikijs-mldsa.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/CA-mldsa.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/wikijs-mldsa.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-mldsa.crt  
 ```  
 ## 5.2 Listen wikijs to 127.0.0.1.  
 `su - wikijs`  
@@ -65,7 +67,7 @@ bindIP: 127.0.0.1
 `systemctl restart wikijs`  
   
 ## 5.3 Custom configuration.  
-
+  
 This procedure is based on this example.  
 IP wikijs:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50/24`  
 Name Server:  
@@ -84,7 +86,7 @@ Erase nginx.conf.
 ` > /etc/nginx/nginx.conf`  
 Edit nginx.conf.  
 `vi /etc/nginx/nginx.conf`  
-
+  
 ```  
 # For more information on configuration, see:  
 #   * Official English Documentation: http://nginx.org/en/docs/  
@@ -152,7 +154,7 @@ http {
     include /etc/nginx/conf.d/*.conf;  
     include /etc/nginx/sites-enabled/*;  
 }  
-
+  
 ```  
 Edit wikijs.conf.  
 ` vi /etc/nginx/sites-available/wikijs.conf`  
@@ -170,30 +172,41 @@ server {
 #  
 server {  
          listen       443 ssl;  
-         http2 on;
+         http2 on;  
 #        listen       [::]:443 ssl http2;  
          server_name  _;  
          root         /opt/wikijs/;  
          index  index.php index.html;  
 #  
-         ssl_certificate "/etc/ssl/certs/wikijs-ecc.crt";  
-         ssl_certificate_key "/etc/ssl/private/wikijs-ecc.key";  
+         ssl_certificate "/etc/ssl/certs/wikijs-mldsa.crt";  
+         ssl_certificate_key "/etc/ssl/private/wikijs-mldsa.key";  
+  
+        # TLS PROTOCOL REQUIREMENT (PQC requires TLS 1.3)  
+        ssl_protocols TLSv1.3;  
+        ssl_prefer_server_ciphers off;  
+  
+        # OPENSSL PQC ALGORITHM DIRECTIVES  
+        ssl_conf_command  Groups X25519MLKEM768;  
+  
+        # Force ML-DSA as the signature algorithm for certificates  
+        ssl_conf_command SignatureAlgorithms ML-DSA-65;  
+  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
          ssl_ciphers PROFILE=SYSTEM;  
-         ssl_prefer_server_ciphers on;  
+         ssl_prefer_server_ciphers off;  
 #        # Load configuration files for the default server block.  
          include /etc/nginx/default.d/*.conf;  
 #  
 # Be careful,only the subnets below are allowed.  
 # restrictions access  tomcat and redirect to 8080  
-        location / {   
+        location / {  
         proxy_pass http://localhost:3000;  
         proxy_set_header        X-Real-IP $remote_addr;  
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;  
         proxy_set_header        Host $http_host;  
         proxy_set_header        X-Forwarded-Proto $scheme;  
-
+  
         allow 127.0.0.1;  
         allow 192.168.20.0/24;  
         allow 192.168.80.0/24;  
@@ -224,10 +237,10 @@ Create the link of the wikijs.conf file in the sites-enabled folder.
   
 Change rules on the firewall.  
 ```  
-ufw allow "WWW Full"  (already exists)
-
+ufw allow "WWW Full"  (already exists)  
+https://wikijs.ol26modk.com/e/fr/Wiki/wiki/01Network  
 ```  
-
+  
 `ufw status verbose`  
 ```  
 To                         Action      From  
@@ -242,14 +255,14 @@ tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      
 ```  
 Open a session `http://wikijs.ol26modk.com/` from a remote machine.  
 You will no longer be able to log in remotely `http://wikijs.ol26modk.com:3000`  
-
+  
 Delete the rule for port 3000.  
 `ufw status numbered`  
 ```  
 [11] 3000                       ALLOW IN    192.168.80.0/29  
-
-```   
+  
+```  
 `ufw delete 11`  
-
-
-
+  
+  
+  
