@@ -84,16 +84,16 @@ Ip xwiki server : `192.168.60.44`.
 `http://localhost:8080/xwiki`  ou `http://192.168.60.44:8080/xwiki`.  
 
 Loading Xwiki 11% up to 50%.  
-First page: Distribution wizard `Continue`.
-Step 1 - Admin user.
-FIRST NAME:`admin`.
-LAST NAME:`xwiki`.
-USERNAME:`adminxwiki`.
-PASSWORD and CONFIRM PASSWORD:`as you want`.
-EMAIL ADDRESS:`as you want`.
-Register and login.
-Step 1 - Admin user:`You are connected with user admin xwiki.`
-Continue.
+First page: Distribution wizard `Continue`.  
+Step 1 - Admin user.  
+FIRST NAME:`admin`.  
+LAST NAME:`xwiki`.  
+USERNAME:`adminxwiki`.  
+PASSWORD and CONFIRM PASSWORD:`as you want`.  
+EMAIL ADDRESS:`as you want`.  
+Register and login.  
+Step 1 - Admin user:`You are connected with user admin xwiki.`  
+Continue.  
 Step 2 - Flavor.
 Press the F5 key to update the page (if nothing on the screen).
 Step 2 - Flavor.
