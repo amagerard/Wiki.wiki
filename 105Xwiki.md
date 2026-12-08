@@ -34,15 +34,15 @@ In this file, commented lines are not marked with "#".
 To comment on a line or a set of lines.  
 It starts with `"<!--" and ends with "-->'`.  
 
-You must comment out all the lines in "Configuration for the default database".
-For me, using the vim editor, all the lines are green.
+You must comment out all the lines in "Configuration for the default database".  
+For me, using the vim editor, all the lines are green.  
 
-You must uncomment the lines in the "MariaDB configuration".
-And only those lines.
-Then you will change the xwiki password.
+You must uncomment the lines in the "MariaDB configuration".  
+And only those lines.  
+Then you will change the xwiki password.  
 
-account: xwiki
-password: 641fqAB4d
+account: xwiki  
+password: 641fqAB4d  
 
 ```
  <!-- MariaDB configuration.
