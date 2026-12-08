@@ -72,11 +72,11 @@ password: 641fqAB4d
     <!-- HSQLDB configuration.
 
 ```
-The hibernate.cfg.xml file is very important because if there is a syntax error like a forgotten arrow, your xwiki will not start.
+The hibernate.cfg.xml file is very important because if there is a syntax error like a forgotten arrow, your xwiki will not start.  
 
-mariadb-java-client.jar is very important because if not present your xwiki will not start.
+mariadb-java-client.jar is very important because if not present your xwiki will not start.  
 
-`wget -P /opt/tomcat/webapps/xwiki/WEB-INF/lib/   https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.6/mariadb-java-client-3.5.6.jar`
+`wget -P /opt/tomcat/webapps/xwiki/WEB-INF/lib/   https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.6/mariadb-java-client-3.5.6.jar`  
 
 `exit`
 
