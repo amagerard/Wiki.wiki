@@ -94,28 +94,28 @@ EMAIL ADDRESS:`as you want`.
 Register and login.  
 Step 1 - Admin user:`You are connected with user admin xwiki.`  
 Continue.  
-Step 2 - Flavor.
-Press the F5 key to update the page (if nothing on the screen).
-Step 2 - Flavor.
-Click on gray color `XWiki Standard Flavor`.
-Install this flavor.
-Install.
-Continue.
-The installation takes a long time.
-Continue.
-Wait a little time.
-Step 5 - Report.
-Continue.
-Wait a little time.
-Welcome to XWiki:`Next`
-After 7 `Next` and  `End tour`.
-To change the localization.
-Click on the Icon `Drawer`  on the top right corner.
-Select `Administer Wiki`.
-Select `Content`.
-Select `Localization`.
-Change `DEFAULT LANGUAGE ` and `TIMEZONE`.
-Save.
+Step 2 - Flavor.  
+Press the F5 key to update the page (if nothing on the screen).  
+Step 2 - Flavor.  
+Click on gray color `XWiki Standard Flavor`.  
+Install this flavor.  
+Install.  
+Continue. 
+The installation takes a long time.  
+Continue.  
+Wait a little time.  
+Step 5 - Report.  
+Continue.  
+Wait a little time.   
+Welcome to XWiki:`Next`  
+After 7 `Next` and  `End tour`.  
+To change the localization.  
+Click on the Icon `Drawer`  on the top right corner.  
+Select `Administer Wiki`.  
+Select `Content`.  
+Select `Localization`.  
+Change `DEFAULT LANGUAGE ` and `TIMEZONE`.  
+Save.  
 
 At  the end.
 `systemctl stop tomcat`
