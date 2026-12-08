@@ -12,6 +12,7 @@
 `systemctl stop tomcat`  
 
 `su - tomcat`  
+
 `wget -P /opt/tomcat https://nexus.xwiki.org/nexus/content/groups/public/org/xwiki/platform/xwiki-platform-distribution-war/17.10.0/xwiki-platform-distribution-war-17.10.0.war`  
 
 `mv /opt/tomcat/xwiki-platform-distribution-war-17.10.0.war /opt/tomcat/webapps/xwiki.war`  
