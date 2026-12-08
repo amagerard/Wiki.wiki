@@ -79,11 +79,11 @@ mariadb-java-client.jar is very important because if not present your xwiki will
 
 `systemctl restart tomcat`
 
-First access to xwiki.
-Ip xwiki server : `192.168.60.44`.
-`http://localhost:8080/xwiki`  ou `http://192.168.60.44:8080/xwiki`
+First access to xwiki.  
+Ip xwiki server : `192.168.60.44`.  
+`http://localhost:8080/xwiki`  ou `http://192.168.60.44:8080/xwiki`.  
 
-Loading Xwiki 11% up to 50%.
+Loading Xwiki 11% up to 50%.  
 First page: Distribution wizard `Continue`.
 Step 1 - Admin user.
 FIRST NAME:`admin`.
