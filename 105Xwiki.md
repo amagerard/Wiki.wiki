@@ -7,29 +7,29 @@
 |[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|5- Xwiki|
 |:---|:---|:---|:---|:---|
 |[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |
-# 5. Xwiki
-## 5.1 Download and configure xwiki.
-`systemctl stop tomcat`
+# 5. Xwiki.  
+## 5.1 Download and configure xwiki.  
+`systemctl stop tomcat`  
 
-`su - tomcat`
-`wget -P /opt/tomcat https://nexus.xwiki.org/nexus/content/groups/public/org/xwiki/platform/xwiki-platform-distribution-war/17.10.0/xwiki-platform-distribution-war-17.10.0.war`
-`mv /opt/tomcat/xwiki-platform-distribution-war-17.10.0.war /opt/tomcat/webapps/xwiki.war`
-`exit`
-`systemctl start tomcat`
-Wait one minute.
-`systemctl stop tomcat`
+`su - tomcat`  
+`wget -P /opt/tomcat https://nexus.xwiki.org/nexus/content/groups/public/org/xwiki/platform/xwiki-platform-distribution-war/17.10.0/xwiki-platform-distribution-war-17.10.0.war`  
+`mv /opt/tomcat/xwiki-platform-distribution-war-17.10.0.war /opt/tomcat/webapps/xwiki.war`  
+`exit`  
 
-`su - tomcat`
-`rm /opt/tomcat/webapps/xwiki.war`
+`systemctl start tomcat`  
+Wait one minute.  
+`systemctl stop tomcat`  
 
-`cp /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml_ori`
+`su - tomcat`  
+`rm /opt/tomcat/webapps/xwiki.war`  
 
+`cp /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml_ori`  
 
-`vi /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml`
+`vi /opt/tomcat/webapps/xwiki/WEB-INF/hibernate.cfg.xml`  
 
-In this file, commented lines are not marked with "#".
-To comment on a line or a set of lines.
-It starts with `"<!--" and ends with "-->'`.
+In this file, commented lines are not marked with "#".  
+To comment on a line or a set of lines.  
+It starts with `"<!--" and ends with "-->'`.  
 
 You must comment out all the lines in "Configuration for the default database".
 For me, using the vim editor, all the lines are green.
