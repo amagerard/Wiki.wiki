@@ -16,7 +16,7 @@
 - Delete.  
 `rm -rf ./wiki/*`  
 - Download.  
-__warning__
+__Warning__  
 Versions 3.x are not compatible with versions 2.x.  
 
 Look for the lastest  version `https://github.com/requarks/wiki-v2/releases/`.  
