@@ -8,7 +8,7 @@
 
 
 ## 12-12-2026.   
-wikijs versions 3.x are not compatible with versions 2.x.  
+Wikijs versions 3.x are not compatible with versions 2.x.  
 
 The download site has been moved for the Wiki.js 2.x version.  
 `https://github.com/requarks/wiki-v2/releases/`  
