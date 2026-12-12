@@ -15,7 +15,13 @@
   
 ## 4.2 Installation.  
 `su - wikijs`  
-`wget https://github.com/Requarks/wiki/releases/latest/download/wiki-js.tar.gz`  
+
+__Warning__  
+Versions 3.x are not compatible with versions 2.x.  
+
+Look for the lastest  version `https://github.com/requarks/wiki-v2/releases/`.  
+`wget  https://github.com/requarks/wiki-v2/releases/download/v2.5.317/wiki-js.tar.gz`  
+
 `mkdir wiki`  
 `tar xvzf wiki-js.tar.gz -C ./wiki`  
 `mv ./wiki/config.sample.yml ./wiki/config.yml`  
