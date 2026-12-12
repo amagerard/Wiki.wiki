@@ -16,8 +16,11 @@
 - Delete.  
 `rm -rf ./wiki/*`  
 - Download.  
-Look for the lastest  version `https://github.com/requarks/wiki/releases/`.  
-`wget  https://github.com/requarks/wiki/releases/download/3.9.0/wiki-js.tar.gz`  
+__warning__
+Versions 3.x are not compatible with versions 2.x.  
+
+Look for the lastest  version `https://github.com/requarks/wiki-v2/releases/`.  
+`wget  https://github.com/requarks/wiki-v2/releases/download/v2.5.317/wiki-js.tar.gz`  
 - Extract.  
 `tar xzf wiki-js.tar.gz -C ./wiki`  
 - Restore.  
