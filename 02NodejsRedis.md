@@ -14,6 +14,3 @@ New version 24:
 `curl -fsSL https://rpm.nodesource.com/setup_24.x | sudo bash -`  
 `dnf install nodejs -y`  
 
-## 2.2 redis.  
-`dnf install https://rpms.remirepo.net/enterprise/10/modular/x86_64/redis-8.4.0-1.module_redis.8.4.el10.remi.x86_64.rpm`  
-`systemctl enable --now redis`  
