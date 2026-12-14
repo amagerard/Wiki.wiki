@@ -2,7 +2,7 @@
   
 [Return to the list of wikis](./home)  
   
-### RedHat10/Wikijs  
+### RedHat10/WikijsV3  
 |[1- Network](./201Network)|[2- Nodejs](./202Nodejs)|3- PostgreSQL|[4- Wikijs](./204Wikijs)|[5- Nginx](./205Nginx)|  
 |:---|:---|:---|:---|:---|  
 |[6- Selinux](./206Selinux)|[7- UpdateWikijs](./207UpdateWikijs)|[8- Backup](./208Backup)|[9- GnomeShell](./209GnomeShell)|[10 Troubleshoots](./210Troubleshoots)|  
