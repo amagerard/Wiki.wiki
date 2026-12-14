@@ -7,7 +7,7 @@
 |[1- Network](./01Network)|2- NodejsRedis|[3- Mariadb](./03Mariadb)|[4- Wikijs](./04Wikijs)|[5- Nginx](./05Nginx)|  
 |:---|:---|:---|:---|:---|  
 |[6- Selinux](./06Selinux)|[7- UpdateWikijs](./07UpdateWikijs)|[8- Backup](./08Backup)|[9- GnomeShell](./09GnomeShell)|[10 Troubleshoots](./10Troubleshoots)|  
-# 2. Nodejs et Redis.  
+# 2. Nodejs.  
 ## 2.1 nodejs.  
 
 New version 24:  
