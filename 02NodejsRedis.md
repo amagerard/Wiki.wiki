@@ -10,7 +10,7 @@
 # 2. Nodejs.  
 ## 2.1 nodejs.  
 
-New version 24:  
+Version 24:  
 `curl -fsSL https://rpm.nodesource.com/setup_24.x | sudo bash -`  
 `dnf install nodejs -y`  
 
