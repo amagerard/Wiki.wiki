@@ -18,10 +18,9 @@ This is the installation for version 2 of wikijs.
 
 ```  
 Novembre 26 ,2026.  
-This is  the RedHat version 10.1  
-MariaDB-server-12.1.2  
-redis 8.4
-node 22
+This is  the RedHat version 10.3  
+MariaDB-server-12.3.4  
+node 24
 nginx 1.26.3
 wikijs 2.5.317 
 ```  
