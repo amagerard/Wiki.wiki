@@ -14,12 +14,11 @@ The download site has been moved for the Wiki.js 2.x version.
 `https://github.com/requarks/wiki-v2/releases/`  
 
 Upgrade to 3.x.   
-`https://docs.js.wiki/setup/upgrade`   
-Create a backup of version 2.    
-All.   
-`mariadb-dump -u root -p wikijs > backup_wikijs_v2.sql`   
-Only data.   
-`mariadb-dump -u root  -p --no-create-info wikijs > backup_wikijs_data_v2-root.sql`   
+- Administration Area
+Utilities.  
+Export for Wiki.js 3x   
+
+[Go to WikijsV3](./201Network)
 
 ## 08-20-2026.   
 ML-DSA-65 SSL certificate.  
