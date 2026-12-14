@@ -10,7 +10,7 @@
 # 2. Nodejs et Redis.  
 ## 2.1 nodejs.  
 
-New version 22:  
+New version 24:  
 `curl -fsSL https://rpm.nodesource.com/setup_24.x | sudo bash -`  
 `dnf install nodejs -y`  
 
