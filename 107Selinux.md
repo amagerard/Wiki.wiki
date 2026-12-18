@@ -3,9 +3,9 @@
 [Return to the list of wikis](./home)  
   
 ### RedHat10/Xwiki  
-  
-|[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
+| |  |  |  |  |  
 |:---|:---|:---|:---|:---|  
+|[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
 |[6- Nginx](./106Nginx)|7- selinux|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
   
   
@@ -116,7 +116,7 @@ restart your server.
   
 ## 7.5 Selinux garbage files.  
 It's a good idea to create a folder in your user home and locate to it.  
-The ausearch commands generate my-xxx.pp or my-xxx.te files, or some other extensions.   
+The ausearch commands generate my-xxx.pp or my-xxx.te files, or some other extensions.  
 This will make it easier to delete them.  
   
 Otherwise to find these files.  
@@ -129,4 +129,5 @@ Only delete files ending with pp or te.
 It is possible that there are other extensions with 2 letters.  
   
 `find . -name my-"*".pp -exec rm {} \;`  
+  
   
