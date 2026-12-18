@@ -4,24 +4,26 @@
   
 ### RedHat10/Xwiki  
   
-|1- Network|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
+| |  |  |  |  |  
 |:---|:---|:---|:---|:---|  
+|1- Network|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
 |[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
+  
 # 1. Network.  
 ## 1.1 Prerequisites.  
 - VM Xwiki is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/101Installation).  
 - A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/101Network).  
   
-This is the Redhat 10.1 version.  
+This is the Redhat 10.3 version.  
 RedHat may ask you to make a new subscription.  
 `subscription-manager register --username <username> --password <password>  --force`  
   
 November 28, 2025  
 - mariadb 12.1.2.  
 - tomcat 11.0.14.  
-- java-21-openjdk.  
-- xwiki 17.10.0.  
-- mariadb-java-client-3.5.6.jar.  
+- java-25-openjdk.  
+- xwiki 18.10.0.  
+- mariadb-java-client-4.0.0.jar.  
   
 The status of selinux is `permissive`.  
 `getenforce`  
@@ -32,12 +34,11 @@ If the command result is  `Enforcing` you must pass it as permissive.
 @reboot root setenforce 0  
 ```  
   
-Xwiki and tomcat need 6G disk space.  
+  
+__Xwiki and tomcat need 6G disk space__.  
 `lvextend -L+4G /dev/vgl0/opt`  
 `resize2fs /dev/vgl0/opt`  
   
-Restart the server.  
- `reboot`  
   
 ## 1.2 Network Setup.  
 This procedure is based on this example.  
@@ -89,10 +90,12 @@ Apply the new network configuration.
  `ifconfig eth0`  
   
 Update :  
+  
+RedHat may ask you to make a new subscription.  
+`subscription-manager register --username <username> --password <password>  --force`  
+  
 `dnf  update`  
   
-Restart the server.  
-`reboot`  
   
 ## 1.3 Firewall.  
   Take over the rules of the TemplateVM firewall.  
@@ -115,13 +118,14 @@ New profiles: skip
 8080/tcp                   ALLOW IN    Anywhere  
   
 80,443/tcp (WWW Full)      ALLOW OUT   Anywhere  
-25/tcp (SMTP)              ALLOW OUT   Anywhere  
 53 (DNS)                   ALLOW OUT   Anywhere  
-67,68/udp (DHCP)           ALLOW OUT   Anywhere  
-123/udp (NTP2)             ALLOW OUT   Anywhere  
+123                        ALLOW OUT   Anywhere  
 465/tcp (SMTP SSL)         ALLOW OUT   Anywhere  
 587/tcp (SMTP TLS)         ALLOW OUT   Anywhere  
 993/tcp (IMAP SSL)         ALLOW OUT   Anywhere  
 143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
 22/tcp (SSH)               ALLOW OUT   Anywhere  
 ```  
+Restart the server.  
+`reboot`  
+  
