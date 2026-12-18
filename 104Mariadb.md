@@ -3,29 +3,19 @@
 [Return  to the list of wikis](./home)  
   
 ### RedHat10/Xwiki  
-  
-|[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|4- Mariadb|[5- Xwiki](./105Xwiki)|  
+| |  |  |  |  |  
 |:---|:---|:---|:---|:---|  
+|[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|4- Mariadb|[5- Xwiki](./105Xwiki)|  
 |[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
 # 4. Mariadb  
   
 ## 4.1 Installation.  
-Mariadb update.  
-`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash -`  
-The mariadb-masxcale url is out of service.  
-Put enabled = 0 .   
-`vi /etc/yum.repos.d/mariadb.repo`  
-```  
-[mariadb-maxscale]  
-# To use the latest stable release of MaxScale, use "latest" as the version  
-# To use the latest beta (or stable if no current beta) release of MaxScale, use "beta" as the version  
-name = MariaDB MaxScale  
-baseurl = https://dlm.mariadb.com/repo/maxscale/latest/yum/rhel/10/x86_64  
-gpgkey = file:///etc/pki/rpm-gpg/MariaDB-MaxScale-GPG-KEY  
-gpgcheck = 1  
-enabled = 0  
-```  
-`dnf update`  
+It is the version MariaDB 12.3.4  
+Preferably choose the LTS versions of MariaDB.  
+Mariadb update added to the repositories.  
+  
+`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash -s  -- --mariadb-server-version=12.3.4`  
+ `dnf update`  
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
   
@@ -54,10 +44,10 @@ Reload privilege tables now? [Y/n] y
 Cleaning up...  
 All done!  
 ```  
-Change password for `root@localhost`.  
-`mariadb -u root -p mysql`   
+Force password for `root@localhost`.  
+`mariadb -u root -p mysql`  
 Enter.  
-`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'X2m56AB50!';`  
+`alter user 'root'@'localhost' identified by 'X2m56AB50!';`  
 `exit`  
   
   
@@ -74,5 +64,6 @@ Create  wikijs database with user wikijs@locahost and  password: "641fqAB4d".
 `mariadb-dump -u root -p xwiki > backup_xwiki.sql`  
 ### 4.4.2  Restore the xwiki base.  
 `mariadb -u root xwiki < backup_xwiki.sql`  
+  
   
   
