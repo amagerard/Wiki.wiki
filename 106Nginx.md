@@ -3,9 +3,9 @@
 [Return to the list of wikis](./home)  
   
 ### RedHat10/Xwiki  
-  
-|[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
+| |  |  |  |  |  
 |:---|:---|:---|:---|:---|  
+|[1- Network](./101Network)|[2- Java](./102Java)|[3- Tomcat](./103Tomcat)|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
 |6- Nginx|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
   
 # 6. Nginx.  
@@ -62,10 +62,13 @@ IP xwiki:&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.44/24`
 Name Server:  
 `xwiki.ol26modk.com`  
   
-Site configuration file.  
+Nginx custom reconfiguration.  
+  - Site configuration folder.  
 `mkdir /etc/nginx/sites-available`  
-Sites folder seen by  nginx.  
+- Folder of sites taken into account by nginx.  
 `mkdir /etc/nginx/sites-enabled`  
+- logs folder.  
+`mkdir -p /var/log/nginx/xwiki`  
   
 Edit nginx.conf  
 Before making a backup of your nginx.conf.  
@@ -149,8 +152,7 @@ Edit tomcat.conf.
 ```  
 server {  
         listen       80;  
-#        listen       [::]:80;  
-        server_name  _;  
+        server_name  xwiki.ol26modk.com;  
   
          # redirect to https  
          return 301 https://$host$request_uri;  
@@ -160,9 +162,13 @@ server {
 server {  
          listen       443 ssl;  
          http2 on;  
-#        listen       [::]:443 ssl http2;  
-         server_name  _;  
+  
+         server_name  xwiki.ol26modk.com;  
          root         /opt/tomcat/;  
+  
+        access_log /var/log/nginx/xwiki/access.log;  
+        error_log  /var/log/nginx/xwiki/error.log;  
+  
          index  index.php index.html;  
 #  
          ssl_certificate "/etc/ssl/certs/xwiki-ecc.crt";  
@@ -193,7 +199,18 @@ server {
         deny all;  
         }  
   
+  
+# Block wget user agent  
+              if ($http_user_agent ~* (wget|curl) ) {  
+              return 403;  
+              }  
+  
 # block access to files starting with.  
+  
+        if ($request_uri ~* "\.\.") {  
+              return 403;  
+              }  
+  
          location ~ /\. {  
          deny all; access_log off;  
          log_not_found off;  
@@ -241,3 +258,4 @@ tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      
 ```  
 Open a session `http://xwiki.ol26modk.com/xwiki` from a remote machine.  
 You will no longer be able to log in remotely `http://xwiki.ol26modk.com:8080`  
+  
