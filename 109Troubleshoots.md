@@ -1,6 +1,6 @@
 [HOME](../../TemplateVM/wiki/home)  
   
-[Return to the list of wikis](./00Wiki)  
+[Return to the list of wikis](./home)  
   
 ### RedHat10/Xwiki  
 | |  |  |  |  |  
