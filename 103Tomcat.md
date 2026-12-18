@@ -3,9 +3,9 @@
 [Return to the list of wikis](./home)  
   
 ### RedHat10/Xwiki  
-  
-|[1- Network](./101Network)|[2- Java](./102Java)|3- Tomcat|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
+| |  |  |  |  |  
 |:---|:---|:---|:---|:---|  
+|[1- Network](./101Network)|[2- Java](./102Java)|3- Tomcat|[4- Mariadb](./104Mariadb)|[5- Xwiki](./105Xwiki)|  
 |[6- Nginx](./106Nginx)|[7- selinux](./107selinux)|[8- GnomeShell](./108GnomeShell)|[9 Troubleshoots](./109Troubleshoots)| |  
   
   
@@ -16,20 +16,20 @@
   
 ## 3.2 Installation Tomcat.  
 `su - tomcat`  
-`wget  -P /opt/tomcat  https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.14/bin/apache-tomcat-11.0.14.tar.gz`  
+`wget  -P /opt/tomcat  https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz`  
   
-`tar xzvf /opt/tomcat/apache-tomcat-11.0.14.tar.gz -C /opt/tomcat --strip-components=1`  
+`tar xzvf /opt/tomcat/apache-tomcat-11.0.30.tar.gz -C /opt/tomcat --strip-components=1`  
 `chmod +x /opt/tomcat/bin/*.sh`  
-`rm /opt/tomcat/apache-tomcat-11.0.14.tar.gz`  
+`rm /opt/tomcat/apache-tomcat-11.0.30.tar.gz`  
   
 `echo "export CATALINA_HOME="/opt/tomcat/"" >> /opt/tomcat/.bashrc`  
   
   
   
-Add  
-account: `admin`.  
-password: `D51mbtAB49!`.  
-at the end of the file before the last line `</tomcat-users>`.  
+Add in   `/opt/tomcat/conf/tomcat-users.xml`  
+Account: `admin`.  
+Password: `D51mbtAB49!`.  
+At the end of the file before the last line `</tomcat-users>`.  
   
 `vi /opt/tomcat/conf/tomcat-users.xml`  
 ```  
@@ -39,8 +39,8 @@ at the end of the file before the last line `</tomcat-users>`.
 <user username="admin" password="D51mbtAB49!" roles="manager-gui,admin-gui"/>  
 </tomcat-users>  
 ```  
-Give the authorization to computers in the subnet 192.168.80.0/24  
-to access tomcat.  
+Allow computers on the 192.168.80.0/24 subnet to access Tomcat.  
+Make changes to the following 2 files.  
   
 `vi ./webapps/manager/META-INF/context.xml`  
 `vi ./webapps/host-manager/META-INF/context.xml`  
@@ -82,7 +82,7 @@ WantedBy=multi-user.target
 ```  
 `systemctl enable --now tomcat`  
   
-## 3.4 Apache Tomcat/11.0.14.  
+## 3.4 Apache Tomcat/11.0.30.  
 From a computer in the subnet 192.168.80.0/24.  
 `http://192.168.60.44:8080`  
 From xwiki server.  
@@ -91,5 +91,6 @@ From xwiki server.
 Click on `Server Status`:  
 username=`admin`  
 password=`D51mbtAB49!`  
+  
   
   
