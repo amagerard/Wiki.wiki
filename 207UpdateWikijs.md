@@ -7,13 +7,40 @@
 |:---|:---|:---|:---|:---|  
 |[6- Selinux](./206Selinux)|7- UpdateWikijs|[8- Backup](./208Backup)|[9- GnomeShell](./209GnomeShell)|[10 Troubleshoots](./210Troubleshoots)|  
 # 7. Update wikijs.  
+## 7.1 Update wikijsv3 .  
+- Stop the wikijs service.  
+`systemctl stop wikijs`  
+- Login wikijs session.  
+`su - wikijs`  
+- Backup.  
+`cp ./wiki/config.yml config.yml.bak`  
+- Delete.  
+`rm -rf ./wiki/*`  
+- Download.  
+`wget  https://github.com/requarks/wiki/releases/latest/download/wiki-js.tar.gz`  
+- Extract.  
+`tar xzf wiki-js.tar.gz -C ./wiki`  
+`cd ./wiki/backend`  
+`npm ci --omit=dev`  
+cd ../..
+- Restore.  
+`cp config.yml.bak ./wiki/config.yml`  
+- Delete.  
+`rm wiki-js.tar.gz`  
+- Exit session wikijs.  
+`exit`  
+- Start the wikijs servic.  
+`systemctl start wikijs`  
+
+Under the Administration Area.  
+Extensions page, install any missing extensions that were previously installed.   
   
-## 7.1 Update from v2 to v3 .  
+## 7.2 Update from v2 to v3 .  
   
 __Warning__.  
 __Wikijs V2 has the latest version 2.5.317 +__  
   
-### 7.1.1 Create a full backup for the V3 export.  
+### 7.2.1 Create a full backup for the V3 export.  
   
   
 Administrator account is the same wikijs V2 and V3.  
@@ -91,3 +118,5 @@ Logout.
 Log in.  
 Access the Wiki.js v3 web page.  
 You are on the home page of your wikijs.  
+
+
